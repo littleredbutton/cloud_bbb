@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-var-requires */
 /**
  * npm run release:build [--dry-run] [--stable]
  *
@@ -6,18 +5,18 @@
  *  --stable     generate changelog
  *
  */
-const colors = require('colors');
-const fs = require('fs');
-const path = require('path');
-const libxml = require('libxmljs');
-const https = require('https');
-const archiver = require('archiver');
-const simpleGit = require('simple-git');
-const inquirer = require('inquirer');
-const { exec } = require('child_process');
-const { generateChangelog, hasChangeLogEntry } = require('./imports/changelog');
+import colors from 'colors';
+import fs from 'fs';
+import path from 'path';
+import libxml from 'libxmljs2';
+import https from 'https';
+import archiver from 'archiver';
+import simpleGit from 'simple-git';
+import inquirer from 'inquirer';
+import { exec } from 'child_process';
+import { generateChangelog, hasChangeLogEntry } from './imports/changelog.js';
 
-const packageInfo = require('../package.json');
+import packageInfo from '../package.json' with { type: 'json' };
 
 colors.setTheme({
 	verbose: 'cyan',
@@ -89,7 +88,7 @@ async function createRelease(appId) {
 	console.log('✔ composer dependencies installed'.green);
 
 	await execa('yarn build');
-	console.log('✔ webpack done'.green);
+	console.log('✔ frontend build done'.green);
 
 	await updateChangelog();
 
@@ -162,13 +161,13 @@ async function commitChangeLog() {
 
 
 function createArchive(appId, fileBaseName) {
-	const archivesPath = path.normalize(__dirname + '/../archives/');
+	const archivesPath = path.normalize(import.meta.dirname + '/../archives/');
 	if (!fs.existsSync(archivesPath)){
 		fs.mkdirSync(archivesPath);
 	}
 
 	const fileName = `${fileBaseName}.tar.gz`;
-	const filePath = path.normalize(__dirname + `/../archives/${fileName}`);
+	const filePath = path.normalize(import.meta.dirname + `/../archives/${fileName}`);
 	const output = fs.createWriteStream(filePath);
 	const archive = archiver('tar', {
 		gzip: true,

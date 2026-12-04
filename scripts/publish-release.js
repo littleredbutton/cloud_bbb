@@ -1,18 +1,15 @@
-/* eslint-disable @typescript-eslint/no-var-requires */
-const colors = require('colors');
-const fs = require('fs');
-const path = require('path');
-const https = require('https');
-const simpleGit = require('simple-git');
-const inquirer = require('inquirer');
-const dotenv = require('dotenv');
-const { Octokit } = require('@octokit/rest');
-const { getChangelogEntry, hasChangeLogEntry } = require('./imports/changelog');
+import colors from 'colors';
+import fs from 'fs';
+import path from 'path';
+import https from 'https';
+import simpleGit from 'simple-git';
+import inquirer from 'inquirer';
+import dotenv from 'dotenv';
+import { Octokit } from '@octokit/rest';
+import { getChangelogEntry, hasChangeLogEntry } from './imports/changelog.js';
+import packageInfo from '../package.json' with { type: 'json' };
 
 const getExeca = async () => (await import('execa')).execaCommand;
-
-// eslint-disable-next-line @typescript-eslint/no-var-requires
-const packageInfo = require('../package.json');
 
 colors.setTheme({
 	verbose: 'cyan',
@@ -27,10 +24,10 @@ const isDryRun = process.argv.indexOf('--dry-run') > 1;
 const commitMessage = `release: ${packageInfo.version} :tada:`;
 const tagName = `v${packageInfo.version}`;
 const files = [
-	path.join(__dirname, '..', 'archives', `bbb-v${packageInfo.version}.tar.gz`),
-	path.join(__dirname, '..', 'archives', `bbb-v${packageInfo.version}.tar.gz.asc`),
-	path.join(__dirname, '..', 'archives', `bbb-v${packageInfo.version}.tar.gz.ncsig`),
-	path.join(__dirname, '..', 'archives', `bbb-v${packageInfo.version}.tar.gz.sig`),
+	path.join(import.meta.dirname, '..', 'archives', `bbb-v${packageInfo.version}.tar.gz`),
+	path.join(import.meta.dirname, '..', 'archives', `bbb-v${packageInfo.version}.tar.gz.asc`),
+	path.join(import.meta.dirname, '..', 'archives', `bbb-v${packageInfo.version}.tar.gz.ncsig`),
+	path.join(import.meta.dirname, '..', 'archives', `bbb-v${packageInfo.version}.tar.gz.sig`),
 ];
 
 isDryRun && console.log('Script is executed in dry-run mode.'.verbose);
