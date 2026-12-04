@@ -1,1 +1,1 @@
-import './join.scss';
+import './join.scss'
