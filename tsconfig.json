@@ -1,16 +1,20 @@
 {
-  "compilerOptions": {
-    "lib": [
-      "dom",
-      "es2015.promise",
-      "es2017"
-    ],
-    "module": "ES6",
-    "moduleResolution": "bundler",
-    "target": "ES6",
-    "strictNullChecks": true,
-    "sourceMap": true,
-    "jsx": "react",
-    "allowSyntheticDefaultImports": true
-  }
+	"extends": "@vue/tsconfig/tsconfig.dom.json",
+	"include": [
+		"ts/**/*.ts",
+		"ts/**/*.vue",
+		"vite.config.ts"
+	],
+	"compilerOptions": {
+		"lib": ["DOM", "ESNext"],
+		"target": "ESNext",
+		"module": "ESNext",
+		"moduleResolution": "Bundler",
+		"strict": true,
+		"noImplicitAny": false,
+		"types": ["vite/client"]
+	},
+	"vueCompilerOptions": {
+		"target": 3.5
+	}
 }

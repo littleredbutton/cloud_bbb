@@ -1,4 +1,4 @@
-module.exports = {
+export default {
 	extends: ['@commitlint/config-conventional'],
 	rules: {
 		'type-enum': [
@@ -27,5 +27,5 @@ module.exports = {
 			100,
 		],
 	},
-	ignores: [commit => commit.startsWith('[tx-robot]')],
-};
+	ignores: [(commit) => commit.startsWith('[tx-robot]')],
+}

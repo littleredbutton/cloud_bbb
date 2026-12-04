@@ -1,8 +1,7 @@
-/* eslint-disable @typescript-eslint/no-var-requires */
-const fs = require('fs');
-const path = require('path');
-const simpleGit = require('simple-git');
-const inquirer = require('inquirer');
+import fs from 'fs';
+import path from 'path';
+import simpleGit from 'simple-git';
+import inquirer from 'inquirer';
 
 const git = simpleGit();
 
@@ -120,7 +119,7 @@ async function hasChangeLogEntry(version) {
 
 function getChangelogEntry(version) {
 	return new Promise(resolve => {
-		fs.readFile(path.join(__dirname, '..', '..', 'CHANGELOG.md'), 'utf8', function (err, data) {
+		fs.readFile(path.join(import.meta.dirname, '..', '..', 'CHANGELOG.md'), 'utf8', function (err, data) {
 			if (err) throw err;
 
 			const releaseHeader = /^\d+\.\d+\.\d+$/.test(version) ? `## ${version}` : '## [Unreleased]';
@@ -148,4 +147,4 @@ function getChangelogEntry(version) {
 	});
 }
 
-module.exports = {generateChangelog, editChangeLog, hasChangeLogEntry, getChangelogEntry};
+export {generateChangelog, editChangeLog, hasChangeLogEntry, getChangelogEntry};
