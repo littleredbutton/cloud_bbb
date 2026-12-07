@@ -51,6 +51,7 @@ Contributors are welcome! If you have time it would be awesome if you could help
     </commands>
     <settings>
         <admin>OCA\BigBlueButton\Settings\Admin</admin>
+        <admin-section>OCA\BigBlueButton\Settings\Section</admin-section>
         <personal-section>OCA\BigBlueButton\Settings\Section</personal-section>
     </settings>
     <activity>
