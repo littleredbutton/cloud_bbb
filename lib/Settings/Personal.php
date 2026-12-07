@@ -23,7 +23,7 @@ class Personal implements ISettings {
 	 * @return TemplateResponse
 	 */
 	public function getForm() {
-		return $this->templateProvider->getManager();
+		return $this->templateProvider->getPersonalSettings();
 	}
 
 	/**
