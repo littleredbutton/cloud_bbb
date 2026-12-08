@@ -41,7 +41,7 @@
         <p><?php p($l->t('Are you enjoying this app? Give something back to the open source community.')); ?> <a href="https://github.com/sualko/cloud_bbb/blob/master/.github/contributing.md" target="_blank" rel="noopener noreferrer" class="button"><span class="heart"></span> <?php p($l->t('Checkout the contributor guide')); ?></a></p>
 
         <h3><?php p($l->t('URL Shortener')); ?></h3>
-        <p><?php p($l->t('If you like to use shorter urls, you can enter a forwarding proxy below.')); ?></p>
+        <p><?php p($l->t('If you like to use shorter URLs, you can enter a forwarding proxy below.')); ?></p>
 
         <form id="bbb-shortener">
             <input type="url" name="app.shortener" value="<?php p($_['app.shortener']); ?>" placeholder="<?php p($l->t('URL shortener')); ?>" pattern="https://.*" />
