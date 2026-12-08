@@ -12,6 +12,7 @@ use \OCA\BigBlueButton\Event\RoomCreatedEvent;
 use \OCA\BigBlueButton\Event\RoomDeletedEvent;
 use \OCA\BigBlueButton\Event\RoomShareCreatedEvent;
 use \OCA\BigBlueButton\Event\RoomShareDeletedEvent;
+use \OCA\BigBlueButton\Listener\LoadAdditionalScriptsListener;
 use \OCA\BigBlueButton\Listener\UserDeletedListener;
 use \OCA\BigBlueButton\Middleware\HookMiddleware;
 use \OCA\BigBlueButton\Middleware\JoinMiddleware;
@@ -20,12 +21,12 @@ use \OCP\AppFramework\App;
 use \OCP\IAppConfig;
 use \OCP\Settings\IManager as ISettingsManager;
 use \OCP\User\Events\UserDeletedEvent;
+use OCA\Files\Event\LoadAdditionalScriptsEvent;
 use OCP\AppFramework\Bootstrap\IBootContext;
 use OCP\AppFramework\Bootstrap\IBootstrap;
 use OCP\AppFramework\Bootstrap\IRegistrationContext;
 use OCP\INavigationManager;
 use OCP\IURLGenerator;
-use OCP\Util;
 
 class Application extends App implements IBootstrap {
 	public const ID = 'bbb';
@@ -54,6 +55,7 @@ class Application extends App implements IBootstrap {
 		$context->registerEventListener(RecordingReadyEvent::class, MeetingListener::class);
 
 		$context->registerEventListener(UserDeletedEvent::class, UserDeletedListener::class);
+		$context->registerEventListener(LoadAdditionalScriptsEvent::class, LoadAdditionalScriptsListener::class);
 
 		$context->registerSearchProvider(Provider::class);
 
@@ -65,8 +67,6 @@ class Application extends App implements IBootstrap {
 
 	public function boot(IBootContext $context): void {
 		$context->injectFn([$this, 'registerAdminPage']);
-
-		Util::addScript('bbb', 'bbb-filelist');
 	}
 
 	public function registerAdminPage(ISettingsManager $settingsManager, INavigationManager $navigationManager, IURLGenerator $urlGenerator, IAppConfig $config):void {

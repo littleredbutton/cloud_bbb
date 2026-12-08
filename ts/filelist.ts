@@ -2,8 +2,6 @@ import type { IFileAction } from '@nextcloud/files'
 
 import { registerFileAction } from '@nextcloud/files'
 import { translate as t } from '@nextcloud/l10n'
-import { createApp } from 'vue'
-import SendFileDialog from './views/SendFileDialog.vue'
 import iconBBBInline from '../img/app-dark.svg?raw'
 
 const mimeTypes: readonly string[] = [
@@ -24,28 +22,6 @@ const mimeTypes: readonly string[] = [
 	'text/rtf',
 ]
 
-/**
- * Mount the dialog used to select the room the file is sent to.
- *
- * @param fileId - Id of the file
- * @param filename - Name of the file
- */
-function showSendFileDialog(fileId: number, filename: string): void {
-	const mount = document.createElement('div')
-	document.body.appendChild(mount)
-
-	const app = createApp(SendFileDialog, {
-		fileId,
-		filename,
-		onClose: () => {
-			app.unmount()
-			mount.remove()
-		},
-	})
-
-	app.mount(mount)
-}
-
 const sendToBBBAction: IFileAction = {
 	id: 'bbb-send-file',
 	displayName: () => t('bbb', 'Send to BBB'),
@@ -57,6 +33,7 @@ const sendToBBBAction: IFileAction = {
 			return null
 		}
 
+		const { showSendFileDialog } = await import('./Common/FileActionDialog.ts')
 		showSendFileDialog(node.fileid, node.displayname)
 		return null
 	},
