@@ -16,7 +16,7 @@
         "friendsofphp/php-cs-fixer": "^3",
         "nextcloud/coding-standard": "^1.1.0",
         "phpstan/phpstan": "^2.1.16",
-        "nextcloud/ocp": "^33.0 || ^34.0",
+        "nextcloud/ocp": "^35.0.3",
         "vimeo/psalm": "^6.1.0",
         "psr/container": "^1.1.2 || ^1.1.4 || ^2.0.2"
     },
