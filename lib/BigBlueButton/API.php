@@ -4,6 +4,8 @@ namespace OCA\BigBlueButton\BigBlueButton;
 
 use BigBlueButton\BigBlueButton;
 use BigBlueButton\Core\Record;
+use BigBlueButton\Core\UrlPresentation;
+use BigBlueButton\Enum\Role;
 use BigBlueButton\Parameters\CreateMeetingParameters;
 use BigBlueButton\Parameters\DeleteRecordingsParameters;
 use BigBlueButton\Parameters\GetRecordingsParameters;
@@ -62,13 +64,11 @@ class API {
 	 * @return string join url
 	 */
 	public function createJoinUrl(Room $room, float $creationTime, string $displayname, bool $isModerator, ?string $uid = null) {
-		$password = $isModerator ? $room->moderatorPassword : $room->attendeePassword;
+		$role = $isModerator ? Role::MODERATOR : Role::VIEWER;
 
-		$joinMeetingParams = new JoinMeetingParameters($room->uid, $displayname, $password);
+		$joinMeetingParams = new JoinMeetingParameters($room->uid, $displayname, $role);
 
-		// ensure that float is not converted to a string in scientific notation
-		$joinMeetingParams->setCreateTime(sprintf("%.0f", $creationTime));
-		$joinMeetingParams->setJoinViaHtml5(true);
+		$joinMeetingParams->setCreateTime((int)$creationTime);
 		$joinMeetingParams->setRedirect(true);
 
 		// set the guest parameter for everyone but moderators to send all users to the waiting room if setting is selected
@@ -130,14 +130,12 @@ class API {
 
 	private function buildMeetingParams(Room $room, ?Presentation $presentation = null): CreateMeetingParameters {
 		$createMeetingParams = new CreateMeetingParameters($room->uid, $room->name);
-		$createMeetingParams->setAttendeePW($room->attendeePassword);
-		$createMeetingParams->setModeratorPW($room->moderatorPassword);
 		$createMeetingParams->setRecord($room->record);
 		$createMeetingParams->setAllowStartStopRecording($room->record);
 		$createMeetingParams->setMuteOnStart($room->getJoinMuted());
 
-        $logoutUrl = $this->config->getValueString('bbb', 'app.logoutUrl', $this->urlGenerator->getBaseUrl());
-        $createMeetingParams->setLogoutURL($logoutUrl);
+		$logoutUrl = $this->config->getValueString('bbb', 'app.logoutUrl', $this->urlGenerator->getBaseUrl());
+		$createMeetingParams->setLogoutURL($logoutUrl);
 
 		$createMeetingParams->addMeta('bbb-origin-version', $this->appManager->getAppVersion(Application::ID));
 		$createMeetingParams->addMeta('bbb-origin', \method_exists($this->defaults, 'getProductName') ? $this->defaults->getProductName() : 'Nextcloud');
@@ -170,8 +168,7 @@ class API {
 		}
 
 		if ($presentation !== null && $presentation->isValid()) {
-			/** @psalm-suppress InvalidArgument */
-			$createMeetingParams->addPresentation($presentation->getUrl(), null, $presentation->getFilename());
+			$createMeetingParams->addPresentation((new UrlPresentation($presentation->getUrl()))->setFilename($presentation->getFilename()));
 		}
 
 		if ($room->access === Room::ACCESS_WAITING_ROOM || $room->access === Room::ACCESS_WAITING_ROOM_ALL) {
@@ -238,9 +235,11 @@ class API {
 	/**
 	 * @return (array|bool|int|string)[]
 	 *
-	 * @psalm-return array{id: string, meetingId: string, name: string, published: bool, state: string, startTime: string, participants: int, type: string, length: string, url: string, metas: array}
+	 * @psalm-return array{id: string, meetingId: string, name: string, published: bool, state: string, startTime: float, participants: int, type: string, length: int, url: string, metas: array}
 	 */
 	private function recordToArray(Record $record): array {
+		$playback = $record->getPlaybackFormats()[0] ?? null;
+
 		return [
 			'id' => $record->getRecordId(),
 			'meetingId' => $record->getMeetingId(),
@@ -249,9 +248,9 @@ class API {
 			'state' => $record->getState(),
 			'startTime' => $record->getStartTime(),
 			'participants' => $record->getParticipantCount(),
-			'type' => $record->getPlaybackType(),
-			'length' => $record->getPlaybackLength(),
-			'url' => $record->getPlaybackUrl(),
+			'type' => $playback?->getType() ?? '',
+			'length' => $playback?->getLength() ?? 0,
+			'url' => $playback?->getUrl() ?? '',
 			'metas' => $record->getMetas(),
 		];
 	}
@@ -298,7 +297,7 @@ class API {
 	public function insertDocument(Room $room, string $url, string $filename): bool {
 		$insertDocumentParams = new InsertDocumentParameters($room->getUid());
 
-		$insertDocumentParams->addPresentation($url, $filename, null, null);
+		$insertDocumentParams->addPresentation((new UrlPresentation($url))->setFilename($filename));
 
 		$response = $this->getServer()->insertDocument($insertDocumentParams);
 

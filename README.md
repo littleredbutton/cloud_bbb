@@ -43,6 +43,8 @@ Then install the dependencies using:
 
 
 ## :gear: Configure it
+This app requires a BigBlueButton server 2.4 or later.
+
 Get your BBB API url and secret by executing `sudo bbb-conf --secret` on your
 BBB server.
 
