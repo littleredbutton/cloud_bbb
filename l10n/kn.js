@@ -1,16 +1,17 @@
 OC.L10N.register(
     "bbb",
     {
-    "Close" : "ಮುಚ್ಚು",
-    "Save" : "﻿ಉಳಿಸಿ",
-    "Password" : "ಗುಪ್ತ ಪದ",
-    "Group" : "﻿ಗುಂಪು",
     "Name" : "﻿ಹೆಸರು",
+    "Delete" : "﻿ಅಳಿಸಿ",
+    "Cancel" : "Cancel",
+    "All" : "﻿ಎಲ್ಲಾ",
+    "Group" : "﻿ಗುಂಪು",
     "Edit" : "ಸಂಪಾದಿಸು",
     "Sharing" : "﻿ಹಂಚಿಕೆ",
     "Create" : "ಸೃಷ್ಟಿಸಿ",
-    "Delete" : "﻿ಅಳಿಸಿ",
-    "Error" : "﻿ತಪ್ಪಾಗಿದೆ",
-    "All" : "﻿ಎಲ್ಲಾ"
+    "Shared" : "﻿ಹಂಚಿಕೆಯ",
+    "Close" : "ಮುಚ್ಚು",
+    "Save" : "﻿ಉಳಿಸಿ",
+    "Password" : "ಗುಪ್ತ ಪದ"
 },
 "nplurals=2; plural=(n > 1);");
