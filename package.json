@@ -90,7 +90,7 @@
 		"stylelint": "^14.5.3",
 		"stylelint-config-recommended-scss": "^5.0.2",
 		"stylelint-scss": "^4.2.0",
-		"typescript": "^5.9.3",
+		"typescript": "^7.0.2",
 		"vite": "^7.3.6",
 		"vue-tsc": "^3.3.14"
 	},
