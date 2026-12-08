@@ -72,7 +72,7 @@
 				:title="t('bbb', 'Copy to clipboard')"
 				@click="copyToClipboard(room.password)">
 			<!-- eslint-disable-next-line vue/no-v-html -->
-			<em v-html="sanitizeHtml(descriptions.access)" />
+			<em v-html="descriptions.access" />
 		</div>
 
 		<div class="bbb-form-element">
@@ -111,7 +111,7 @@
 				:title="t('bbb', 'Copy to clipboard')"
 				@click="copyToClipboard(moderatorUrl)">
 			<!-- eslint-disable-next-line vue/no-v-html -->
-			<em v-html="sanitizeHtml(descriptions.moderatorToken)" />
+			<em v-html="descriptions.moderatorToken" />
 		</div>
 
 		<div class="bbb-form-element">
@@ -178,7 +178,7 @@ import logoQr from '../../img/qr-logo.png'
 import { Access, api, Permission } from '../Common/Api.ts'
 import { copyToClipboard } from '../Common/Clipboard.ts'
 import { logger } from '../Common/logger.ts'
-import { AccessOptions, sanitizeHtml } from '../Common/Translation.ts'
+import { AccessOptions } from '../Common/Translation.ts'
 
 // ------ Props ------
 const props = defineProps<{

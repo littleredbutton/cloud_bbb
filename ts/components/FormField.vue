@@ -13,13 +13,12 @@
 			@submitValue="onSubmit" />
 
 		<!-- eslint-disable-next-line vue/no-v-html -->
-		<em v-if="description" v-html="sanitizeHtml(description)" />
+		<em v-if="description" v-html="description" />
 	</div>
 </template>
 
 <script setup lang="ts">
 import SubmitInput from './SubmitInput.vue'
-import { sanitizeHtml } from '../Common/Translation.ts'
 
 // ------ Props ------
 const props = withDefaults(defineProps<{
@@ -29,6 +28,7 @@ const props = withDefaults(defineProps<{
 	type?: 'text' | 'number'
 	min?: number
 	max?: number
+	/** Translated HTML returned by `t()`, which sanitizes it */
 	description?: string
 }>(), {
 	type: 'text',
