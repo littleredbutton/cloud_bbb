@@ -1,22 +1,24 @@
-import './waiting.scss';
-import $ from 'jquery';
+import { n } from '@nextcloud/l10n'
 
-$(() => {
-	let countdown = 30;
+import './waiting.scss'
 
-	const interval = window.setInterval(() => {
-		$('#bbb-waiting-text').text(
-			n(
-				'bbb',
-				'This room is not open yet. We will try it again in %n second. Please wait.',
-				'This room is not open yet. We will try it again in %n seconds. Please wait.',
-				--countdown,
-			),
-		);
+let countdown = 30
 
-		if (countdown === 0) {
-			window.location.reload();
-			window.clearInterval(interval);
-		}
-	}, 1000);
-});
+const interval = window.setInterval(() => {
+	countdown--
+
+	const element = document.getElementById('bbb-waiting-text')
+	if (element) {
+		element.textContent = n(
+			'bbb',
+			'This room is not open yet. We will try it again in %n second. Please wait.',
+			'This room is not open yet. We will try it again in %n seconds. Please wait.',
+			countdown,
+		)
+	}
+
+	if (countdown === 0) {
+		window.clearInterval(interval)
+		window.location.reload()
+	}
+}, 1000)

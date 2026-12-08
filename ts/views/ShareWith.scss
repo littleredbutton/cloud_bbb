@@ -1,0 +1,48 @@
+.bbb-shareWith {
+  margin: 1em 0;
+
+  &__item {
+    height: 44px;
+    display: flex;
+    align-items: center;
+
+    &:hover {
+      background-color: var(--color-background-hover);
+    }
+
+    .avatardiv {
+      height: 32px;
+      width: 32px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    &__label {
+      padding: 0 1em;
+      flex-grow: 1;
+    }
+
+    &__action .button-vue {
+      opacity: 0.5;
+
+      &:hover,
+      &:focus-visible {
+        opacity: 1;
+        color: var(--color-error-text);
+      }
+    }
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    width: 32px;
+    border-radius: 50%;
+    background-color: var(--color-text-maxcontrast);
+    color: var(--color-main-background);
+  }
+}
