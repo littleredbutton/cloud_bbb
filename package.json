@@ -47,7 +47,7 @@
 	],
 	"dependencies": {
 		"@commitlint/cli": "^20.2.0",
-		"@commitlint/config-conventional": "^17.8.1",
+		"@commitlint/config-conventional": "^21.3.0",
 		"@commitlint/travis-cli": "^20.2.0",
 		"@nextcloud/auth": "^2.6.0",
 		"@nextcloud/axios": "^2.6.0",
