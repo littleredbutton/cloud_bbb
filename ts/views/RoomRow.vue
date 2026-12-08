@@ -301,14 +301,14 @@ async function deleteRecording(recording: Recording) {
 	try {
 		const success = await api.deleteRecording(recording.id)
 		if (!success) {
-			showError(t('bbb', 'Could not delete record'))
+			showError(t('bbb', 'Could not delete recording'))
 			return
 		}
 
 		recordings.value = (recordings.value || []).filter((r) => r.id !== recording.id)
 	} catch (err) {
 		logger.warn('Could not delete recording', { error: err })
-		showError(t('bbb', 'Could not delete record'))
+		showError(t('bbb', 'Could not delete recording'))
 	}
 }
 

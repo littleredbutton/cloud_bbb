@@ -1,5 +1,4 @@
 import { translate as t } from '@nextcloud/l10n'
-import DOMPurify from 'dompurify'
 import { Access, Permission } from './Api.ts'
 
 export const AccessOptions: Record<Access, string> = {
@@ -15,13 +14,4 @@ export const PermissionsOptions: Record<Permission, string> = {
 	[Permission.Admin]: t('bbb', 'admin'),
 	[Permission.Moderator]: t('bbb', 'moderator'),
 	[Permission.User]: t('bbb', 'user'),
-}
-
-/**
- * Sanitize an HTML string so it can safely be rendered with `v-html`.
- *
- * @param str - HTML to sanitize
- */
-export function sanitizeHtml(str: string): string {
-	return DOMPurify.sanitize(str, { USE_PROFILES: { html: true } })
 }

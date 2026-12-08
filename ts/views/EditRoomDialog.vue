@@ -72,7 +72,7 @@
 				:title="t('bbb', 'Copy to clipboard')"
 				@click="copyToClipboard(room.password)">
 			<!-- eslint-disable-next-line vue/no-v-html -->
-			<em v-html="sanitizeHtml(descriptions.access)" />
+			<em v-html="descriptions.access" />
 		</div>
 
 		<div class="bbb-form-element">
@@ -111,7 +111,7 @@
 				:title="t('bbb', 'Copy to clipboard')"
 				@click="copyToClipboard(moderatorUrl)">
 			<!-- eslint-disable-next-line vue/no-v-html -->
-			<em v-html="sanitizeHtml(descriptions.moderatorToken)" />
+			<em v-html="descriptions.moderatorToken" />
 		</div>
 
 		<div class="bbb-form-element">
@@ -174,10 +174,11 @@ import InformationOutline from 'vue-material-design-icons/InformationOutline.vue
 import CheckboxField from '../components/CheckboxField.vue'
 import FormField from '../components/FormField.vue'
 import ShareWith from './ShareWith.vue'
+import logoQr from '../../img/qr-logo.png'
 import { Access, api, Permission } from '../Common/Api.ts'
 import { copyToClipboard } from '../Common/Clipboard.ts'
 import { logger } from '../Common/logger.ts'
-import { AccessOptions, sanitizeHtml } from '../Common/Translation.ts'
+import { AccessOptions } from '../Common/Translation.ts'
 
 // ------ Props ------
 const props = defineProps<{
@@ -193,7 +194,6 @@ const emit = defineEmits<{
 }>()
 
 // ------ Constants ------
-const LOGO_QR = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAGnSURBVFiF7de9TxRBHMbxzxG5BonRBOGsVRJfIvGFPwFKX0tjJGqsrfwvCC0YtbJSQyT4J0hB1BhtjZFCI4FoqTRCsbO43g24e+5Q3ZNsZm9+z8zzvZns7Rw9/a0jeIx1bNZ8rYe5WzuFt7CSILj9WsFwHtooADzA7XD/DG/CgDrUwHlcDZ/ncLfdtBoCn9cUGtN8yPiWd/QVikOhfZcQ4G1oD8cA8u2oa9ljyufe3vq+HYx7ph7Avv8YO4Rx2b4uy35oKqubFWhiBl+wiJf4imn0V52smxWYxc22vn7cwwHcqjJZ1RUYi4QXNYUzKQEm/1FvYCIlwEAJz/6UAB9KeN6nBFjAp13qH2VPRjKADdkr9Uek9h3XgicZwGk8wcFI7VConUoFMIZXOLGL5ySWVHgUywI08RSDJbyDwdusE+AGjpb0wjFcrxPgSoXwXJerAnScVgo63gXAaKSv49RVBFgL7dnIwN9dAMR0LrSreUfxbfgCd3BJdix/7Q/pBn5WDPuF++G+gQu4WMjq0Ii9+WPyWeFU3K4WHsm2o+7gNTwMX7SnbW0BScCZl0uGVe8AAAAASUVORK5CYII='
 
 const descriptions = {
 	name: t('bbb', 'Descriptive name of this room.'),
@@ -212,7 +212,7 @@ const descriptions = {
 }
 
 const qrImageSettings = {
-	src: LOGO_QR,
+	src: logoQr,
 	excavate: true,
 	height: 32,
 	width: 32,

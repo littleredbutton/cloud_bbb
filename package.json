@@ -63,7 +63,6 @@
 		"@octokit/rest": "^18.0.4",
 		"archiver": "^5.0.0",
 		"colors": "^1.4.0",
-		"dompurify": "^3.5.1",
 		"dotenv": "^16.0.0",
 		"execa": "^6.1.0",
 		"qrcode.vue": "^3.11.1",

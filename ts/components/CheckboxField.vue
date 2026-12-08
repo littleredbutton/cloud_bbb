@@ -10,20 +10,20 @@
 
 		<p v-if="description">
 			<!-- eslint-disable-next-line vue/no-v-html -->
-			<em v-html="sanitizeHtml(description)" />
+			<em v-html="description" />
 		</p>
 	</div>
 </template>
 
 <script setup lang="ts">
 import NcCheckboxRadioSwitch from '@nextcloud/vue/components/NcCheckboxRadioSwitch'
-import { sanitizeHtml } from '../Common/Translation.ts'
 
 // ------ Props ------
 withDefaults(defineProps<{
 	id: string
 	label: string
 	modelValue: boolean
+	/** Translated HTML returned by `t()`, which sanitizes it */
 	description?: string
 	disabled?: boolean
 }>(), {

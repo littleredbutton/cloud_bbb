@@ -22,6 +22,9 @@
             <directory name="vendor/phpunit/php-code-coverage" />
         </ignoreFiles>
     </extraFiles>
+    <stubs>
+        <file name="tests/stubs/oca_files_event.php" />
+    </stubs>
     <issueHandlers>
         <UndefinedClass>
             <errorLevel type="info">
