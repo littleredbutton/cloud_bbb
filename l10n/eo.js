@@ -16,6 +16,7 @@ OC.L10N.register(
     "Create" : "Krei",
     "Join" : "Aliĝi",
     "Start" : "Komenco",
+    "Shared" : "Kunhavigita",
     "Loading…" : "Ŝargado...",
     "Close" : "Malfermi",
     "Loading" : "Ŝargado",
@@ -25,6 +26,7 @@ OC.L10N.register(
     "Password" : "Pasvorto",
     "Hello %s" : "Saluton %s",
     "Copied to clipboard" : "Kopiita en la tondejon",
+    "Please copy the link manually:" : "Bonvolu kopii la ligilon per mano:",
     "Settings saved" : "Agordoj konservitaj"
 },
 "nplurals=2; plural=(n != 1);");

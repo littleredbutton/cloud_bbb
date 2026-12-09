@@ -34,7 +34,6 @@ OC.L10N.register(
     "URL to presentation was stored in \"{path}\" as \"{filename}\"." : "Tautan presentasi tersimpan pada \"{path}\" sebagai \"{filename}\".",
     "URL to presentation could not be stored." : "Tautan ke presentasi tidak dapat disimpan.",
     "Delete?" : "Hapus?",
-    "Could not delete record" : "Tidak dapat menghapus rekaman",
     "Join" : "Gabung",
     "Start" : "Mulai",
     "Shared" : "Dibagikan",

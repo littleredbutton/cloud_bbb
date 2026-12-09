@@ -4,6 +4,7 @@ OC.L10N.register(
     "Public" : "Publik",
     "Name" : "Anv",
     "Delete" : "Dilemel",
+    "Cancel" : "Cancel",
     "All" : "Pep tra",
     "No matches" : "Kejadenn ebet",
     "Group" : "Stollad",
@@ -12,6 +13,7 @@ OC.L10N.register(
     "Create" : "Krouiñ",
     "Delete?" : "Dilemel?",
     "Join" : "Kejañ",
+    "Shared" : "Rannet",
     "Loading…" : "O kargañ...",
     "Close" : "Serriñ",
     "Loading" : "Kargañ",
@@ -21,6 +23,7 @@ OC.L10N.register(
     "Display name" : "Anv ardivink",
     "Password" : "Ger-tremen",
     "Hello %s" : "Degemer mat %s",
+    "Copied to clipboard" : "Eilet er golver",
     "admin" : "merour",
     "moderator" : "habaskaer",
     "Settings saved" : "Stummoù enrollet"

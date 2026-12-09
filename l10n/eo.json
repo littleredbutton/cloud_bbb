@@ -14,6 +14,7 @@
     "Create" : "Krei",
     "Join" : "Aliĝi",
     "Start" : "Komenco",
+    "Shared" : "Kunhavigita",
     "Loading…" : "Ŝargado...",
     "Close" : "Malfermi",
     "Loading" : "Ŝargado",
@@ -23,6 +24,7 @@
     "Password" : "Pasvorto",
     "Hello %s" : "Saluton %s",
     "Copied to clipboard" : "Kopiita en la tondejon",
+    "Please copy the link manually:" : "Bonvolu kopii la ligilon per mano:",
     "Settings saved" : "Agordoj konservitaj"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

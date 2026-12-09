@@ -31,7 +31,6 @@ OC.L10N.register(
     "URL to presentation was stored in \"{path}\" as \"{filename}\"." : "Prezentācijas saite ir noglabāta \"{path}\" kā \"{filename}\".",
     "URL to presentation could not be stored." : "Prezentācijas saiti nevar noglabāt.",
     "Delete?" : "Izdzēst?",
-    "Could not delete record" : "Nevarēja izdzēst ierakstu",
     "Open room" : "Atvērt telpu",
     "Join" : "Pievienoties",
     "Start" : "Sākums",

@@ -2,6 +2,7 @@
     "Public" : "Publik",
     "Name" : "Anv",
     "Delete" : "Dilemel",
+    "Cancel" : "Cancel",
     "All" : "Pep tra",
     "No matches" : "Kejadenn ebet",
     "Group" : "Stollad",
@@ -10,6 +11,7 @@
     "Create" : "Krouiñ",
     "Delete?" : "Dilemel?",
     "Join" : "Kejañ",
+    "Shared" : "Rannet",
     "Loading…" : "O kargañ...",
     "Close" : "Serriñ",
     "Loading" : "Kargañ",
@@ -19,6 +21,7 @@
     "Display name" : "Anv ardivink",
     "Password" : "Ger-tremen",
     "Hello %s" : "Degemer mat %s",
+    "Copied to clipboard" : "Eilet er golver",
     "admin" : "merour",
     "moderator" : "habaskaer",
     "Settings saved" : "Stummoù enrollet"

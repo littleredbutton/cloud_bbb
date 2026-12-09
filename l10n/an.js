@@ -3,6 +3,7 @@ OC.L10N.register(
     {
     "Name" : "Nombre",
     "Delete" : "Borrar",
+    "Cancel" : "Cancel",
     "All" : "Tot",
     "Group" : "Grupo",
     "Create" : "Crear",

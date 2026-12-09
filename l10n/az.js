@@ -4,6 +4,7 @@ OC.L10N.register(
     "Public" : "İctimai",
     "Name" : "Ad",
     "Delete" : "Sil",
+    "Cancel" : "Cancel",
     "All" : "Hamısı",
     "Group" : "Qrup",
     "Edit" : "Dəyişiklik et",
@@ -14,6 +15,7 @@ OC.L10N.register(
     "Save" : "Saxla",
     "Password" : "Şifrə",
     "Hello %s" : "Salam %s",
+    "Copied to clipboard" : "Mübadilə buferinə nüsxələndi",
     "Settings saved" : "Parametrlər yaddaşa verildi"
 },
 "nplurals=2; plural=(n != 1);");
