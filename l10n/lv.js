@@ -42,6 +42,7 @@ OC.L10N.register(
     "API secret" : "API slepenais kods",
     "Save" : "Saglabāt",
     "Community" : "Kopiena",
+    "Restrictions" : "Ierobežojumi",
     "Please enter your name!" : "Ludzu ieraksties savu vārdu@",
     "The name must be at least 3 characters long." : "Vārdam jābūt vismaz 3 rakstzīmes garam.",
     "Display name" : "Attēlojamais vārds",

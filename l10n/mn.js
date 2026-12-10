@@ -29,6 +29,7 @@ OC.L10N.register(
     "Back to %s" : "%s руу буцах",
     "Save" : "Хадгалах",
     "Community" : "Нийгэмлэг",
+    "Restrictions" : "Хязгаарлалтууд",
     "Display name" : "Харагдах нэр",
     "Password" : "Нууц үг",
     "Hello %s" : "Сайн байна уу, %s",

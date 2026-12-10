@@ -22,6 +22,7 @@ OC.L10N.register(
     "Loading" : "Ŝargado",
     "Back to %s" : "Antaŭen al %s",
     "Save" : "Konservi",
+    "Restrictions" : "Limigoj",
     "Display name" : "Vidiga nomo",
     "Password" : "Pasvorto",
     "Hello %s" : "Saluton %s",
