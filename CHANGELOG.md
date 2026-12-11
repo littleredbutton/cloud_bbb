@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 - Favorite rooms: each user can star rooms in the room list and sort the list by favorites
 - "BBB Rooms" dashboard widget showing the user's favorite rooms, or their top rooms if they have no favorite
+- The room list remembers the sort column and direction chosen by each user
 
 ### Changed
 

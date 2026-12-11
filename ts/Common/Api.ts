@@ -49,6 +49,11 @@ export interface Room {
 	lastUsed: number | null
 }
 
+export interface SortPreference {
+	key: string
+	order: 'asc' | 'desc'
+}
+
 export interface RoomShare {
 	id: number
 	roomId: number
@@ -186,6 +191,10 @@ class Api {
 		const response = await axios.put(this.getUrl(`rooms/${id}/favorite`), { favorite })
 
 		return response.data.favorite
+	}
+
+	public async setSortPreference(sort: SortPreference): Promise<void> {
+		await axios.put(this.getUrl('preferences/sort'), sort)
 	}
 
 	public async deleteRoom(id: number): Promise<Room> {

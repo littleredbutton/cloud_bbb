@@ -9,6 +9,7 @@ return [
 	'routes' => [
 		['name' => 'page#index', 'url' => '/', 'verb' => 'GET'],
 		['name' => 'room#favorite', 'url' => '/rooms/{id}/favorite', 'verb' => 'PUT'],
+		['name' => 'preference#setSort', 'url' => '/preferences/sort', 'verb' => 'PUT'],
 		['name' => 'server#isRunning', 'url' => '/server/{roomUid}/isRunning', 'verb' => 'GET'],
 		['name' => 'server#insertDocument', 'url' => '/server/{roomUid}/insertDocument', 'verb' => 'POST'],
 		['name' => 'server#records', 'url' => '/server/{roomUid}/records', 'verb' => 'GET'],

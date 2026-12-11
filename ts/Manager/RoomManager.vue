@@ -78,7 +78,7 @@
 </template>
 
 <script setup lang="ts">
-import type { Restriction, Room } from '../Common/Api.ts'
+import type { Restriction, Room, SortPreference } from '../Common/Api.ts'
 
 import { getCurrentUser } from '@nextcloud/auth'
 import { loadState } from '@nextcloud/initial-state'
@@ -106,8 +106,9 @@ const isLoaded = ref(false)
 const error = ref('')
 const restriction = ref<Restriction>()
 const rooms = ref<Room[]>([])
-const orderBy = ref<SortKey>('name')
-const sortOrder = ref<SortOrder>(SortOrder.ASC)
+const sortPreference = loadState<SortPreference>('bbb', 'sort', { key: 'name', order: 'asc' })
+const orderBy = ref<SortKey>(sortPreference.key as SortKey)
+const sortOrder = ref<SortOrder>(sortPreference.order === 'desc' ? SortOrder.DESC : SortOrder.ASC)
 
 const currentUserId = getCurrentUser()?.uid
 
@@ -194,7 +195,8 @@ async function loadRooms() {
 }
 
 /**
- * Sort by the given column, toggling the direction if it is already the sort column.
+ * Sort by the given column, toggling the direction if it is already the sort
+ * column, and store the choice as user preference.
  *
  * @param key - Column to sort by
  */
@@ -204,6 +206,9 @@ function onOrderBy(key: SortKey) {
 	}
 
 	orderBy.value = key
+
+	api.setSortPreference({ key, order: sortOrder.value === SortOrder.DESC ? 'desc' : 'asc' })
+		.catch((err) => logger.warn('Could not store sort preference', { error: err }))
 }
 
 /**
