@@ -8,6 +8,7 @@ use OCA\BigBlueButton\Db\Room;
 use OCA\BigBlueButton\NotFoundException;
 use OCA\BigBlueButton\Permission;
 use OCA\BigBlueButton\Service\RoomService;
+use OCA\BigBlueButton\Service\UserRoomService;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\RedirectResponse;
 use OCP\AppFramework\Http\TemplateResponse;
@@ -28,6 +29,7 @@ class JoinControllerTest extends TestCase {
 	private $permission;
 	private $room;
 	private $jobList;
+	private $userRoomService;
 
 	public function setUp(): void {
 		parent::setUp();
@@ -39,6 +41,7 @@ class JoinControllerTest extends TestCase {
 		$this->api = $this->createMock(API::class);
 		$this->permission = $this->createMock(Permission::class);
 		$this->jobList = $this->createMock(IJobList::class);
+		$this->userRoomService = $this->createMock(UserRoomService::class);
 
 		$this->controller = new JoinController(
 			'bbb',
@@ -48,7 +51,8 @@ class JoinControllerTest extends TestCase {
 			$this->userSession,
 			$this->api,
 			$this->permission,
-			$this->jobList
+			$this->jobList,
+			$this->userRoomService
 		);
 
 		$this->room = new Room();
@@ -91,6 +95,11 @@ class JoinControllerTest extends TestCase {
 			->expects($this->once())
 			->method('getUser')
 			->willReturn($user);
+
+		$this->userRoomService
+			->expects($this->once())
+			->method('markAsUsed')
+			->with('user_bar', 1);
 
 		$this->api
 			->expects($this->once())
@@ -185,6 +194,10 @@ class JoinControllerTest extends TestCase {
 			->method('createJoinUrl')
 			->with($this->room, 12345, 'Foo Bar', false, null)
 			->willReturn($url);
+
+		$this->userRoomService
+			->expects($this->never())
+			->method('markAsUsed');
 
 		$this->invalidDisplayname('a');
 		$this->invalidDisplayname('    a');

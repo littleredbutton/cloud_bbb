@@ -12,6 +12,15 @@
 						{{ t('bbb', 'Name') }} <SortArrow name="name" :value="orderBy" :direction="sortOrder" />
 					</th>
 					<th />
+					<th
+						class="bbb-shrink bbb-favorite-header"
+						:title="t('bbb', 'Sort by favorites')"
+						@click="onOrderBy('favorite')">
+						<span class="bbb-favorite-header__label">
+							<Star :size="20" :aria-label="t('bbb', 'Favorites')" />
+							<SortArrow name="favorite" :value="orderBy" :direction="sortOrder" />
+						</span>
+					</th>
 					<th class="bbb-shrink" @click="onOrderBy('access')">
 						{{ t('bbb', 'Access') }} <SortArrow name="access" :value="orderBy" :direction="sortOrder" />
 					</th>
@@ -37,7 +46,8 @@
 					:restriction="restriction"
 					:updateRoom="updateRoom"
 					:deleteRoom="deleteRoom"
-					:cloneRoom="cloneRoom" />
+					:cloneRoom="cloneRoom"
+					:toggleFavorite="toggleFavorite" />
 			</tbody>
 			<tfoot>
 				<tr>
@@ -77,14 +87,15 @@ import { computed, onMounted, ref } from 'vue'
 import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
 import NcNoteCard from '@nextcloud/vue/components/NcNoteCard'
 import AlertCircle from 'vue-material-design-icons/AlertCircle.vue'
+import Star from 'vue-material-design-icons/Star.vue'
 import SortArrow from '../components/SortArrow.vue'
 import NewRoomForm from '../views/NewRoomForm.vue'
 import RoomRow from '../views/RoomRow.vue'
-import { Access, api } from '../Common/Api.ts'
+import { Access, api, Permission } from '../Common/Api.ts'
 import { logger } from '../Common/logger.ts'
 
 // ------ Constants ------
-type SortKey = 'name' | 'welcome' | 'maxParticipants' | 'record' | 'access'
+type SortKey = 'name' | 'welcome' | 'maxParticipants' | 'record' | 'access' | 'favorite'
 
 enum SortOrder { DESC = -1, ASC = 1 }
 
@@ -102,6 +113,21 @@ const currentUserId = getCurrentUser()?.uid
 
 // ------ Methods ------
 /**
+ * Compare rooms with favorites first, then by last usage (most recent first,
+ * never used last), then by permission level (admin, moderator, user), then
+ * by name.
+ *
+ * @param a - First room
+ * @param b - Second room
+ */
+function compareByFavorite(a: Room, b: Room): number {
+	return (Number(b.favorite) - Number(a.favorite))
+		|| ((b.lastUsed ?? 0) - (a.lastUsed ?? 0))
+		|| ((a.permission ?? Permission.Admin) - (b.permission ?? Permission.Admin))
+		|| a.name.localeCompare(b.name)
+}
+
+/**
  * Build a comparator sorting rooms by the given column.
  *
  * @param key - Column to sort by
@@ -118,6 +144,8 @@ function compareRooms(key: SortKey, order: SortOrder) {
 				return (a.maxParticipants - b.maxParticipants) * order
 			case 'record':
 				return (Number(a.record) - Number(b.record)) * order
+			case 'favorite':
+				return compareByFavorite(a, b) * order
 		}
 	}
 }
@@ -198,7 +226,7 @@ async function addRoom(name: string) {
 	const maxParticipants = restriction.value?.maxParticipants || 0
 
 	const room = await api.createRoom(name, access, maxParticipants)
-	rooms.value.push(room)
+	rooms.value.push({ ...room, favorite: false, lastUsed: null })
 }
 
 /**
@@ -211,9 +239,23 @@ async function updateRoom(room: Room) {
 	const index = rooms.value.findIndex((r) => r.id === updatedRoom.id)
 
 	if (index === -1) {
-		rooms.value.push(updatedRoom)
+		rooms.value.push({ ...updatedRoom, favorite: false, lastUsed: null })
 	} else {
-		rooms.value[index] = updatedRoom
+		rooms.value[index] = { ...rooms.value[index], ...updatedRoom }
+	}
+}
+
+/**
+ * Mark or unmark a room as favorite for the current user.
+ *
+ * @param room - Room to toggle
+ */
+async function toggleFavorite(room: Room) {
+	const favorite = await api.setFavorite(room.id, !room.favorite)
+	const target = rooms.value.find((r) => r.id === room.id)
+
+	if (target) {
+		target.favorite = favorite
 	}
 }
 

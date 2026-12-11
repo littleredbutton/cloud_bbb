@@ -147,6 +147,25 @@ pre {
       display: inline-block;
       color: #888;
     }
+
+    &.bbb-favorite-header {
+      padding-inline: 14px;
+      text-align: center;
+
+      .bbb-favorite-header__label {
+        position: relative;
+        display: inline-flex;
+        vertical-align: middle;
+      }
+
+      .sort_arrow {
+        position: absolute;
+        top: 50%;
+        left: 100%;
+        margin-left: 2px;
+        transform: translateY(-50%);
+      }
+    }
   }
 
   td {
@@ -175,6 +194,30 @@ pre {
 
       &:hover .bbb-rename-icon {
         opacity: 1;
+      }
+    }
+
+    &.favorite {
+      text-align: center;
+
+      .button-vue {
+        margin-inline: auto;
+
+        svg path {
+          fill: var(--color-main-background);
+          stroke: var(--color-main-text);
+          stroke-width: 1.5px;
+          stroke-linejoin: round;
+        }
+
+        &.bbb-favorite--active {
+          opacity: 1;
+
+          svg path {
+            fill: var(--color-favorite);
+            stroke: var(--color-favorite);
+          }
+        }
       }
     }
 

@@ -48,6 +48,18 @@
 				hideStatus />
 			<ShareVariant v-else-if="room.shared" :size="20" :title="t('bbb', 'Shared')" />
 		</td>
+		<td class="favorite icon-col">
+			<NcButton
+				variant="tertiary"
+				:class="{ 'bbb-favorite--active': room.favorite }"
+				:aria-label="favoriteLabel"
+				:title="favoriteLabel"
+				@click="onToggleFavorite">
+				<template #icon>
+					<Star :size="20" />
+				</template>
+			</NcButton>
+		</td>
 		<td>
 			<component :is="accessIcon" :size="20" :title="AccessOptions[room.access]" />
 		</td>
@@ -107,7 +119,7 @@
 		</td>
 	</tr>
 	<tr v-if="showRecordings" class="recordings-row">
-		<td colspan="11">
+		<td colspan="12">
 			<table>
 				<tbody>
 					<RecordingRow
@@ -143,6 +155,7 @@ import Earth from 'vue-material-design-icons/Earth.vue'
 import LinkVariantPlus from 'vue-material-design-icons/LinkVariantPlus.vue'
 import LockOutline from 'vue-material-design-icons/LockOutline.vue'
 import ShareVariant from 'vue-material-design-icons/ShareVariant.vue'
+import Star from 'vue-material-design-icons/Star.vue'
 import TrashCanOutline from 'vue-material-design-icons/TrashCanOutline.vue'
 import EditableValue from '../components/EditableValue.vue'
 import RecordingsNumber from '../components/RecordingsNumber.vue'
@@ -161,6 +174,7 @@ const props = defineProps<{
 	updateRoom: (room: Room) => Promise<void>
 	deleteRoom: (id: number) => void
 	cloneRoom: (room: Room) => void
+	toggleFavorite: (room: Room) => Promise<void>
 }>()
 
 // ------ State ------
@@ -199,6 +213,8 @@ const accessIcon = computed(() => {
 	}
 })
 
+const favoriteLabel = computed(() => props.room.favorite ? t('bbb', 'Remove from favorites') : t('bbb', 'Add to favorites'))
+
 const sortedRecordings = computed(() => [...(recordings.value || [])].sort((a, b) => a.startTime - b.startTime))
 
 // ------ Lifecycle ------
@@ -223,6 +239,18 @@ function updateRoomField(key: string, value: string | boolean | number | null) {
 		...props.room,
 		[key]: value,
 	})
+}
+
+/**
+ * Mark or unmark the room as favorite.
+ */
+async function onToggleFavorite() {
+	try {
+		await props.toggleFavorite(props.room)
+	} catch (err) {
+		logger.warn('Could not update favorite', { error: err })
+		showError(t('bbb', 'Could not update favorite'))
+	}
 }
 
 /**

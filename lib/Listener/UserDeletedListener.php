@@ -4,6 +4,7 @@ namespace OCA\BigBlueButton\Listener;
 
 use OCA\BigBlueButton\Service\RoomService;
 use OCA\BigBlueButton\Service\RoomShareService;
+use OCA\BigBlueButton\Service\UserRoomService;
 use OCP\Activity\IManager as IActivityManager;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;
@@ -22,13 +23,18 @@ class UserDeletedListener implements IEventListener {
 	/** @var RoomShareService */
 	private $shareService;
 
+	/** @var UserRoomService */
+	private $userRoomService;
+
 	public function __construct(
 		IActivityManager $activityManager,
 		RoomService $roomService,
-		RoomShareService $shareService) {
+		RoomShareService $shareService,
+		UserRoomService $userRoomService) {
 		$this->activityManager = $activityManager;
 		$this->roomService = $roomService;
 		$this->shareService = $shareService;
+		$this->userRoomService = $userRoomService;
 	}
 
 	public function handle(Event $event): void {
@@ -40,6 +46,7 @@ class UserDeletedListener implements IEventListener {
 		$rooms = $this->roomService->findByUserId($userId);
 
 		$this->deleteSharesByUserId($userId);
+		$this->userRoomService->deleteByUserId($userId);
 
 		foreach ($rooms as $room) {
 			$this->deleteSharesByRoomId($room->getId());
