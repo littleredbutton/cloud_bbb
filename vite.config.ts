@@ -7,6 +7,7 @@ export default createAppConfig({
 	restrictions: join(import.meta.dirname, 'ts', 'Restrictions', 'index.ts'),
 	admin: join(import.meta.dirname, 'ts', 'admin.ts'),
 	filelist: join(import.meta.dirname, 'ts', 'filelist.ts'),
+	calendar: join(import.meta.dirname, 'ts', 'calendar.ts'),
 	join: join(import.meta.dirname, 'ts', 'join.ts'),
 	waiting: join(import.meta.dirname, 'ts', 'waiting.ts'),
 }, {

@@ -13,6 +13,7 @@ use \OCA\BigBlueButton\Event\RoomCreatedEvent;
 use \OCA\BigBlueButton\Event\RoomDeletedEvent;
 use \OCA\BigBlueButton\Event\RoomShareCreatedEvent;
 use \OCA\BigBlueButton\Event\RoomShareDeletedEvent;
+use \OCA\BigBlueButton\Listener\CalendarScriptsListener;
 use \OCA\BigBlueButton\Listener\LoadAdditionalScriptsListener;
 use \OCA\BigBlueButton\Listener\RoomDeletedListener;
 use \OCA\BigBlueButton\Listener\UserDeletedListener;
@@ -27,6 +28,7 @@ use OCA\Files\Event\LoadAdditionalScriptsEvent;
 use OCP\AppFramework\Bootstrap\IBootContext;
 use OCP\AppFramework\Bootstrap\IBootstrap;
 use OCP\AppFramework\Bootstrap\IRegistrationContext;
+use OCP\AppFramework\Http\Events\BeforeTemplateRenderedEvent;
 use OCP\INavigationManager;
 use OCP\IURLGenerator;
 
@@ -59,6 +61,7 @@ class Application extends App implements IBootstrap {
 
 		$context->registerEventListener(UserDeletedEvent::class, UserDeletedListener::class);
 		$context->registerEventListener(LoadAdditionalScriptsEvent::class, LoadAdditionalScriptsListener::class);
+		$context->registerEventListener(BeforeTemplateRenderedEvent::class, CalendarScriptsListener::class);
 
 		$context->registerSearchProvider(Provider::class);
 		$context->registerDashboardWidget(RoomWidget::class);
