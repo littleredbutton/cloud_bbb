@@ -148,25 +148,6 @@ pre {
       color: #888;
       font-size: 10px;
     }
-
-    &.bbb-favorite-header {
-      padding-inline: 14px;
-      text-align: center;
-
-      .bbb-favorite-header__label {
-        position: relative;
-        display: inline-flex;
-        vertical-align: middle;
-      }
-
-      .sort_arrow {
-        position: absolute;
-        top: 50%;
-        left: 100%;
-        margin-left: 2px;
-        transform: translateY(-50%);
-      }
-    }
   }
 
   td {
@@ -198,30 +179,6 @@ pre {
       }
     }
 
-    &.favorite {
-      text-align: center;
-
-      .button-vue {
-        margin-inline: auto;
-
-        svg path {
-          fill: var(--color-main-background);
-          stroke: var(--color-main-text);
-          stroke-width: 1.5px;
-          stroke-linejoin: round;
-        }
-
-        &.bbb-favorite--active {
-          opacity: 1;
-
-          svg path {
-            fill: var(--color-favorite);
-            stroke: var(--color-favorite);
-          }
-        }
-      }
-    }
-
     &.icon-col {
       width: 42px;
       padding: 0;
@@ -236,12 +193,15 @@ pre {
       }
     }
 
-    &.remove .button-vue:hover {
-      color: var(--color-error-text);
-    }
-
     &.name {
       width: 100%;
+
+      .bbb-favorite-mark {
+        display: inline-flex;
+        margin-inline-start: 2px;
+        vertical-align: super;
+        color: var(--color-favorite);
+      }
     }
   }
 

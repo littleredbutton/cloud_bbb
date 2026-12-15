@@ -1,5 +1,5 @@
 <template>
-	<span v-if="disabled">{{ value }}</span>
+	<span v-if="disabled">{{ value }}<slot /></span>
 
 	<SubmitInput
 		v-else-if="active"
@@ -13,7 +13,7 @@
 		@submitValue="submit" />
 
 	<a v-else class="action-rename" @click.stop="active = true">
-		{{ value }}
+		{{ value }}<slot />
 		<Pencil :size="16" class="bbb-rename-icon" />
 	</a>
 </template>

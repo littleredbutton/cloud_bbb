@@ -16,7 +16,7 @@ use OCP\Config\IUserConfig;
  * Sort column and direction of the room manager, stored as user preferences.
  */
 class SortPreferenceService {
-	public const KEYS = ['name', 'access', 'maxParticipants', 'record', 'favorite'];
+	public const KEYS = ['name', 'access', 'maxParticipants', 'record'];
 	public const ORDERS = ['asc', 'desc'];
 
 	public const DEFAULT_KEY = 'name';

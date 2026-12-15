@@ -33,9 +33,9 @@ class SortPreferenceServiceTest extends TestCase {
 	}
 
 	public function testGetStoredSort(): void {
-		$this->mockStored('favorite', 'desc');
+		$this->mockStored('access', 'desc');
 
-		$this->assertSame(['key' => 'favorite', 'order' => 'desc'], $this->service->get('alice'));
+		$this->assertSame(['key' => 'access', 'order' => 'desc'], $this->service->get('alice'));
 	}
 
 	public function testGetFallsBackToDefaultForUnknownValues(): void {

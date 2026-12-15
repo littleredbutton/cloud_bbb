@@ -12,15 +12,6 @@
 						{{ t('bbb', 'Name') }} <SortArrow name="name" :value="orderBy" :direction="sortOrder" />
 					</th>
 					<th />
-					<th
-						class="bbb-shrink bbb-favorite-header"
-						:title="t('bbb', 'Sort by favorites')"
-						@click="onOrderBy('favorite')">
-						<span class="bbb-favorite-header__label">
-							<Star :size="20" :aria-label="t('bbb', 'Favorites')" />
-							<SortArrow name="favorite" :value="orderBy" :direction="sortOrder" />
-						</span>
-					</th>
 					<th class="bbb-shrink" @click="onOrderBy('access')">
 						{{ t('bbb', 'Access') }} <SortArrow name="access" :value="orderBy" :direction="sortOrder" />
 					</th>
@@ -33,8 +24,6 @@
 					<th>
 						{{ t('bbb', 'Recordings') }}
 					</th>
-					<th />
-					<th />
 					<th />
 				</tr>
 			</thead>
@@ -87,15 +76,14 @@ import { computed, onMounted, ref } from 'vue'
 import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
 import NcNoteCard from '@nextcloud/vue/components/NcNoteCard'
 import AlertCircle from 'vue-material-design-icons/AlertCircle.vue'
-import Star from 'vue-material-design-icons/Star.vue'
 import SortArrow from '../components/SortArrow.vue'
 import NewRoomForm from '../views/NewRoomForm.vue'
 import RoomRow from '../views/RoomRow.vue'
-import { Access, api, Permission } from '../Common/Api.ts'
+import { Access, api } from '../Common/Api.ts'
 import { logger } from '../Common/logger.ts'
 
 // ------ Constants ------
-type SortKey = 'name' | 'welcome' | 'maxParticipants' | 'record' | 'access' | 'favorite'
+type SortKey = 'name' | 'welcome' | 'maxParticipants' | 'record' | 'access'
 
 enum SortOrder { DESC = -1, ASC = 1 }
 
@@ -114,21 +102,6 @@ const currentUserId = getCurrentUser()?.uid
 
 // ------ Methods ------
 /**
- * Compare rooms with favorites first, then by last usage (most recent first,
- * never used last), then by permission level (admin, moderator, user), then
- * by name.
- *
- * @param a - First room
- * @param b - Second room
- */
-function compareByFavorite(a: Room, b: Room): number {
-	return (Number(b.favorite) - Number(a.favorite))
-		|| ((b.lastUsed ?? 0) - (a.lastUsed ?? 0))
-		|| ((a.permission ?? Permission.Admin) - (b.permission ?? Permission.Admin))
-		|| a.name.localeCompare(b.name)
-}
-
-/**
  * Build a comparator sorting rooms by the given column.
  *
  * @param key - Column to sort by
@@ -145,14 +118,19 @@ function compareRooms(key: SortKey, order: SortOrder) {
 				return (a.maxParticipants - b.maxParticipants) * order
 			case 'record':
 				return (Number(a.record) - Number(b.record)) * order
-			case 'favorite':
-				return compareByFavorite(a, b) * order
 		}
 	}
 }
 
 // ------ Computed ------
-const sortedRooms = computed(() => [...rooms.value].sort(compareRooms(orderBy.value, sortOrder.value)))
+const sortedRooms = computed(() => {
+	const sorted = [...rooms.value].sort(compareRooms(orderBy.value, sortOrder.value))
+
+	return [
+		...sorted.filter((room) => room.favorite),
+		...sorted.filter((room) => !room.favorite),
+	]
+})
 const maxRooms = computed(() => restriction.value?.maxRooms || 0)
 const ownRoomsLength = computed(() => rooms.value.filter((room) => room.userId === currentUserId).length)
 const quota = computed(() => maxRooms.value < 0 ? t('bbb', 'unlimited') : `${ownRoomsLength.value} / ${maxRooms.value}`)

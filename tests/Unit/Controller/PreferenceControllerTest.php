@@ -28,12 +28,12 @@ class PreferenceControllerTest extends TestCase {
 	}
 
 	public function testSetSort(): void {
-		$this->sortPreference->expects($this->once())->method('set')->with('alice', 'favorite', 'desc');
+		$this->sortPreference->expects($this->once())->method('set')->with('alice', 'access', 'desc');
 
-		$response = $this->controller->setSort('favorite', 'desc');
+		$response = $this->controller->setSort('access', 'desc');
 
 		$this->assertSame(Http::STATUS_OK, $response->getStatus());
-		$this->assertSame(['key' => 'favorite', 'order' => 'desc'], $response->getData());
+		$this->assertSame(['key' => 'access', 'order' => 'desc'], $response->getData());
 	}
 
 	public function testSetSortRejectsInvalidValues(): void {

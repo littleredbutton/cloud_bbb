@@ -91,7 +91,7 @@ class TemplateProviderTest extends TestCase {
 		$user = $this->createMock(IUser::class);
 		$user->method('getUID')->willReturn('alice');
 		$this->userSession->method('getUser')->willReturn($user);
-		$this->sortPreference->method('get')->with('alice')->willReturn(['key' => 'favorite', 'order' => 'desc']);
+		$this->sortPreference->method('get')->with('alice')->willReturn(['key' => 'access', 'order' => 'desc']);
 		$state = [];
 		$this->initialState->method('provideInitialState')
 			->willReturnCallback(function (string $key, mixed $value) use (&$state) {
@@ -100,6 +100,6 @@ class TemplateProviderTest extends TestCase {
 
 		$this->templateProvider->getManager();
 
-		$this->assertEquals(['key' => 'favorite', 'order' => 'desc'], $state['sort']);
+		$this->assertEquals(['key' => 'access', 'order' => 'desc'], $state['sort']);
 	}
 }
