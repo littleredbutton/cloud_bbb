@@ -81,6 +81,7 @@ import NewRoomForm from '../views/NewRoomForm.vue'
 import RoomRow from '../views/RoomRow.vue'
 import { Access, api } from '../Common/Api.ts'
 import { logger } from '../Common/logger.ts'
+import { compareByFavorite } from '../Common/RoomSort.ts'
 
 // ------ Constants ------
 type SortKey = 'name' | 'welcome' | 'maxParticipants' | 'record' | 'access'
