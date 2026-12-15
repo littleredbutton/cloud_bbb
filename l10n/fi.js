@@ -56,7 +56,6 @@ OC.L10N.register(
     "Are you sure you want to delete \"{name}\"? This operation cannot be undone." : "Haluatko varmasti poistaa \"{name}\"? Tätä toimintoa ei voi perua.",
     "Room URL was stored in \"{path}\" as \"{filename}\"." : "Huoneen osoite talletettiin polkuun \"{path}\" nimellä \"{filename}\".",
     "Delete?" : "Poistetaanko?",
-    "Could not delete record" : "Tallennetta ei voitu poistaa",
     "Join" : "Liity",
     "Start" : "Alku",
     "Shared" : "Jaettu",

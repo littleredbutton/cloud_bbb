@@ -1,6 +1,7 @@
 { "translations": {
     "Name" : "Nombre",
     "Delete" : "Borrar",
+    "Cancel" : "Cancel",
     "All" : "Tot",
     "Group" : "Grupo",
     "Create" : "Crear",

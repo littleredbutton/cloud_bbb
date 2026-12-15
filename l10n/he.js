@@ -30,7 +30,6 @@ OC.L10N.register(
     "URL to presentation was stored in \"{path}\" as \"{filename}\"." : "הכתובת למצגת אוחסנה תחת „{path}” בתור „{filename}”.",
     "URL to presentation could not be stored." : "לא ניתן לאחסן את הכתובת למצגת.",
     "Delete?" : "למחוק?",
-    "Could not delete record" : "לא ניתן למחוק רשומה",
     "Join" : "הצטרף",
     "Start" : "התחלה",
     "Shared" : "משותף",

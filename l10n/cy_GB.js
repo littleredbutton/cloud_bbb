@@ -3,11 +3,13 @@ OC.L10N.register(
     {
     "Name" : "Enw",
     "Delete" : "Dileu",
+    "Cancel" : "Cancel",
     "All" : "Popeth",
     "Group" : "Grŵp",
     "Edit" : "Golygu",
     "Miscellaneous" : "Amrywiol",
     "Create" : "Creu",
+    "Shared" : "Rhannwyd",
     "Loading…" : "Yn llwytho…",
     "Close" : "Cau",
     "Save" : "Cadw",

@@ -27,7 +27,6 @@ OC.L10N.register(
     "_%n participant_::_%n participants_" : ["%n participant","%n participants"],
     "Delete \"{name}\"?" : "Suprimir « {name} » ?",
     "Delete?" : "Suprimir ?",
-    "Could not delete record" : "Supression de l’enregistrament impossibla",
     "Join" : "Rejónher",
     "Shared" : "Partejat",
     "Loading…" : "Telecargament…",

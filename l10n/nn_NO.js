@@ -17,6 +17,7 @@ OC.L10N.register(
     "Close" : "Lat att",
     "Loading" : "Lastar inn",
     "Save" : "Lagre",
+    "Restrictions" : "Avgrensingar",
     "Display name" : "Visingsnamn",
     "Password" : "Passord",
     "Hello %s" : "Hei %s",
