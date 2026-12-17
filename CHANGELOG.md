@@ -6,10 +6,21 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## 3.0.0 (2026-12-17)
+
 ### Changed
 
-- **Requires BigBlueButton server 2.4 or later.** Moderators and attendees now join meetings with a role instead of a password, and meetings are created without attendee and moderator passwords.
-- Upgrade [bigbluebutton-api-php](https://github.com/littleredbutton/bigbluebutton-api-php) from 4.3 to 7.0
+- **Requires BigBlueButton server 2.4 or later.** Upgrade bigbluebutton-api-php from 4.3 to 7.0: moderators and attendees now join with a role instead of a password by @smarinier in [#453](https://github.com/littleredbutton/cloud_bbb/pull/453)
+- Migrate the front end to Vue 3 and Vite, remove React and jQuery by @smarinier in [#445](https://github.com/littleredbutton/cloud_bbb/pull/445) and [#447](https://github.com/littleredbutton/cloud_bbb/pull/447)
+- BigBlueButton uses its own admin settings page by @smarinier in [#448](https://github.com/littleredbutton/cloud_bbb/pull/448)
+- Improve grammar of recording-related texts by @smarinier in [#452](https://github.com/littleredbutton/cloud_bbb/pull/452)
+
+### Fixed
+
+- Reduce global script loading by @smarinier in [#451](https://github.com/littleredbutton/cloud_bbb/pull/451)
+- Use the QR code logo as a PNG image by @smarinier in [#449](https://github.com/littleredbutton/cloud_bbb/pull/449)
+- Remove unnecessary sanitizeHTML by @smarinier in [#450](https://github.com/littleredbutton/cloud_bbb/pull/450)
+- Spell product and proper names correctly in translations by @rakekniven in [#446](https://github.com/littleredbutton/cloud_bbb/pull/446)
 
 ## 2.9.4 (2026-10-01)
 
