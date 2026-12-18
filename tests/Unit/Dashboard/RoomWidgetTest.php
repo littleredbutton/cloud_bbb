@@ -163,7 +163,7 @@ class RoomWidgetTest extends TestCase {
 
 	public function testWidgetMetadata(): void {
 		$this->assertSame('bbb-rooms', $this->widget->getId());
-		$this->assertSame('BBB Rooms', $this->widget->getTitle());
+		$this->assertSame('BigBlueButton Rooms', $this->widget->getTitle());
 		$this->assertFalse($this->widget->getWidgetOptions()->withRoundItemIcons());
 	}
 }

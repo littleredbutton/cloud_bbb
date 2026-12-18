@@ -100,7 +100,7 @@ class JoinController extends Controller {
 			throw new NoPermissionException();
 		}
 
-		$displayname = trim($displayname);
+		$displayname = $displayname ? trim($displayname) : '';
 		$userId = null;
 		$presentation = null;
 
