@@ -25,8 +25,6 @@
 						{{ t('bbb', 'Recordings') }}
 					</th>
 					<th />
-					<th />
-					<th />
 				</tr>
 			</thead>
 			<tbody>
@@ -37,7 +35,8 @@
 					:restriction="restriction"
 					:updateRoom="updateRoom"
 					:deleteRoom="deleteRoom"
-					:cloneRoom="cloneRoom" />
+					:cloneRoom="cloneRoom"
+					:toggleFavorite="toggleFavorite" />
 			</tbody>
 			<tfoot>
 				<tr>
@@ -68,7 +67,7 @@
 </template>
 
 <script setup lang="ts">
-import type { Restriction, Room } from '../Common/Api.ts'
+import type { Restriction, Room, SortPreference } from '../Common/Api.ts'
 
 import { getCurrentUser } from '@nextcloud/auth'
 import { loadState } from '@nextcloud/initial-state'
@@ -95,8 +94,9 @@ const isLoaded = ref(false)
 const error = ref('')
 const restriction = ref<Restriction>()
 const rooms = ref<Room[]>([])
-const orderBy = ref<SortKey>('name')
-const sortOrder = ref<SortOrder>(SortOrder.ASC)
+const sortPreference = loadState<SortPreference>('bbb', 'sort', { key: 'name', order: 'asc' })
+const orderBy = ref<SortKey>(sortPreference.key as SortKey)
+const sortOrder = ref<SortOrder>(sortPreference.order === 'desc' ? SortOrder.DESC : SortOrder.ASC)
 
 const currentUserId = getCurrentUser()?.uid
 
@@ -123,7 +123,14 @@ function compareRooms(key: SortKey, order: SortOrder) {
 }
 
 // ------ Computed ------
-const sortedRooms = computed(() => [...rooms.value].sort(compareRooms(orderBy.value, sortOrder.value)))
+const sortedRooms = computed(() => {
+	const sorted = [...rooms.value].sort(compareRooms(orderBy.value, sortOrder.value))
+
+	return [
+		...sorted.filter((room) => room.favorite),
+		...sorted.filter((room) => !room.favorite),
+	]
+})
 const maxRooms = computed(() => restriction.value?.maxRooms || 0)
 const ownRoomsLength = computed(() => rooms.value.filter((room) => room.userId === currentUserId).length)
 const quota = computed(() => maxRooms.value < 0 ? t('bbb', 'unlimited') : `${ownRoomsLength.value} / ${maxRooms.value}`)
@@ -166,7 +173,8 @@ async function loadRooms() {
 }
 
 /**
- * Sort by the given column, toggling the direction if it is already the sort column.
+ * Sort by the given column, toggling the direction if it is already the sort
+ * column, and store the choice as user preference.
  *
  * @param key - Column to sort by
  */
@@ -176,6 +184,9 @@ function onOrderBy(key: SortKey) {
 	}
 
 	orderBy.value = key
+
+	api.setSortPreference({ key, order: sortOrder.value === SortOrder.DESC ? 'desc' : 'asc' })
+		.catch((err) => logger.warn('Could not store sort preference', { error: err }))
 }
 
 /**
@@ -198,7 +209,7 @@ async function addRoom(name: string) {
 	const maxParticipants = restriction.value?.maxParticipants || 0
 
 	const room = await api.createRoom(name, access, maxParticipants)
-	rooms.value.push(room)
+	rooms.value.push({ ...room, favorite: false, lastUsed: null })
 }
 
 /**
@@ -211,9 +222,23 @@ async function updateRoom(room: Room) {
 	const index = rooms.value.findIndex((r) => r.id === updatedRoom.id)
 
 	if (index === -1) {
-		rooms.value.push(updatedRoom)
+		rooms.value.push({ ...updatedRoom, favorite: false, lastUsed: null })
 	} else {
-		rooms.value[index] = updatedRoom
+		rooms.value[index] = { ...rooms.value[index], ...updatedRoom }
+	}
+}
+
+/**
+ * Mark or unmark a room as favorite for the current user.
+ *
+ * @param room - Room to toggle
+ */
+async function toggleFavorite(room: Room) {
+	const favorite = await api.setFavorite(room.id, !room.favorite)
+	const target = rooms.value.find((r) => r.id === room.id)
+
+	if (target) {
+		target.favorite = favorite
 	}
 }
 

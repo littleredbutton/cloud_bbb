@@ -2,10 +2,12 @@
 
 namespace OCA\BigBlueButton;
 
+use OCA\BigBlueButton\Service\SortPreferenceService;
 use OCP\AppFramework\Http\TemplateResponse;
 use OCP\AppFramework\Services\IInitialState;
 use OCP\IAppConfig;
 use OCP\IL10N;
+use OCP\IUserSession;
 use OCP\Util;
 
 class TemplateProvider {
@@ -14,6 +16,8 @@ class TemplateProvider {
 		private IAppConfig $config,
 		private IL10N $l,
 		private IInitialState $initialState,
+		private IUserSession $userSession,
+		private SortPreferenceService $sortPreference,
 	) {
 	}
 
@@ -46,5 +50,10 @@ class TemplateProvider {
 
 		$this->initialState->provideInitialState('warning', $warning);
 		$this->initialState->provideInitialState('shortener', $this->config->getValueString('bbb', 'app.shortener', ''));
+
+		$userId = $this->userSession->getUser()?->getUID();
+		$this->initialState->provideInitialState('sort', $userId === null
+			? ['key' => SortPreferenceService::DEFAULT_KEY, 'order' => SortPreferenceService::DEFAULT_ORDER]
+			: $this->sortPreference->get($userId));
 	}
 }

@@ -37,7 +37,13 @@
 				field="name"
 				:value="room.name"
 				:disabled="!adminRoom"
-				:setValue="updateRoomField" />
+				:setValue="updateRoomField">
+				<Star
+					v-if="room.favorite"
+					class="bbb-favorite-mark"
+					:size="14"
+					:title="t('bbb', 'Favorite')" />
+			</EditableValue>
 		</td>
 		<td class="bbb-shrink">
 			<NcAvatar
@@ -74,40 +80,48 @@
 				:showRecordings="showRecordings"
 				@toggle="showRecordings = !showRecordings" />
 		</td>
-		<td class="clone icon-col">
-			<NcButton
-				v-if="adminRoom"
-				variant="tertiary"
-				:aria-label="t('bbb', 'Clone room')"
-				:title="t('bbb', 'Clone room')"
-				@click="cloneRoom({ ...room })">
-				<template #icon>
-					<ContentDuplicate :size="20" />
+		<td class="actions icon-col">
+			<NcActions forceMenu :aria-label="t('bbb', 'Actions')">
+				<NcActionButton closeAfterClick @click="onToggleFavorite">
+					<template #icon>
+						<Star v-if="room.favorite" :size="20" />
+						<StarOutline v-else :size="20" />
+					</template>
+					{{ room.favorite ? t('bbb', 'Remove from favorites') : t('bbb', 'Add to favorites') }}
+				</NcActionButton>
+				<template v-if="adminRoom">
+					<NcActionButton closeAfterClick @click="editing = true">
+						<template #icon>
+							<PencilOutline :size="20" />
+						</template>
+						{{ t('bbb', 'Edit room') }}
+					</NcActionButton>
+					<NcActionButton closeAfterClick @click="cloneRoom({ ...room })">
+						<template #icon>
+							<ContentDuplicate :size="20" />
+						</template>
+						{{ t('bbb', 'Clone room') }}
+					</NcActionButton>
+					<NcActionSeparator />
+					<NcActionButton closeAfterClick @click="deleteRow">
+						<template #icon>
+							<TrashCanOutline :size="20" />
+						</template>
+						{{ t('bbb', 'Delete room') }}
+					</NcActionButton>
 				</template>
-			</NcButton>
-		</td>
-		<td class="edit icon-col">
-			<EditRoom
-				v-if="adminRoom"
+			</NcActions>
+
+			<EditRoomDialog
+				v-if="editing"
+				v-model:open="editing"
 				:room="room"
 				:restriction="restriction"
 				:updateProperty="updateRoomField" />
 		</td>
-		<td class="remove icon-col">
-			<NcButton
-				v-if="adminRoom"
-				variant="tertiary"
-				:aria-label="t('bbb', 'Delete')"
-				:title="t('bbb', 'Delete')"
-				@click="deleteRow">
-				<template #icon>
-					<TrashCanOutline :size="20" />
-				</template>
-			</NcButton>
-		</td>
 	</tr>
 	<tr v-if="showRecordings" class="recordings-row">
-		<td colspan="11">
+		<td colspan="10">
 			<table>
 				<tbody>
 					<RecordingRow
@@ -131,6 +145,9 @@ import { getCurrentUser } from '@nextcloud/auth'
 import { showConfirmation, showError, showSuccess } from '@nextcloud/dialogs'
 import { translate as t } from '@nextcloud/l10n'
 import { computed, onMounted, ref } from 'vue'
+import NcActionButton from '@nextcloud/vue/components/NcActionButton'
+import NcActions from '@nextcloud/vue/components/NcActions'
+import NcActionSeparator from '@nextcloud/vue/components/NcActionSeparator'
 import NcAvatar from '@nextcloud/vue/components/NcAvatar'
 import NcButton from '@nextcloud/vue/components/NcButton'
 import NcCheckboxRadioSwitch from '@nextcloud/vue/components/NcCheckboxRadioSwitch'
@@ -142,11 +159,14 @@ import ContentDuplicate from 'vue-material-design-icons/ContentDuplicate.vue'
 import Earth from 'vue-material-design-icons/Earth.vue'
 import LinkVariantPlus from 'vue-material-design-icons/LinkVariantPlus.vue'
 import LockOutline from 'vue-material-design-icons/LockOutline.vue'
+import PencilOutline from 'vue-material-design-icons/PencilOutline.vue'
 import ShareVariant from 'vue-material-design-icons/ShareVariant.vue'
+import Star from 'vue-material-design-icons/Star.vue'
+import StarOutline from 'vue-material-design-icons/StarOutline.vue'
 import TrashCanOutline from 'vue-material-design-icons/TrashCanOutline.vue'
 import EditableValue from '../components/EditableValue.vue'
 import RecordingsNumber from '../components/RecordingsNumber.vue'
-import EditRoom from './EditRoom.vue'
+import EditRoomDialog from './EditRoomDialog.vue'
 import RecordingRow from './RecordingRow.vue'
 import { Access, api, Permission } from '../Common/Api.ts'
 import { copyToClipboard } from '../Common/Clipboard.ts'
@@ -161,11 +181,13 @@ const props = defineProps<{
 	updateRoom: (room: Room) => Promise<void>
 	deleteRoom: (id: number) => void
 	cloneRoom: (room: Room) => void
+	toggleFavorite: (room: Room) => Promise<void>
 }>()
 
 // ------ State ------
 const recordings = ref<Recording[] | null>(null)
 const showRecordings = ref(false)
+const editing = ref(false)
 
 const currentUserId = getCurrentUser()?.uid
 
@@ -223,6 +245,18 @@ function updateRoomField(key: string, value: string | boolean | number | null) {
 		...props.room,
 		[key]: value,
 	})
+}
+
+/**
+ * Mark or unmark the room as favorite.
+ */
+async function onToggleFavorite() {
+	try {
+		await props.toggleFavorite(props.room)
+	} catch (err) {
+		logger.warn('Could not update favorite', { error: err })
+		showError(t('bbb', 'Could not update favorite'))
+	}
 }
 
 /**

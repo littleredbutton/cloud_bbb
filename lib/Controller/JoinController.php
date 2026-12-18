@@ -10,6 +10,7 @@ use OCA\BigBlueButton\NoPermissionException;
 use OCA\BigBlueButton\NotFoundException;
 use OCA\BigBlueButton\Permission;
 use OCA\BigBlueButton\Service\RoomService;
+use OCA\BigBlueButton\Service\UserRoomService;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
 use OCP\AppFramework\Http\Attribute\PublicPage;
@@ -45,6 +46,9 @@ class JoinController extends Controller {
 	/** @var IJobList */
 	private $jobList;
 
+	/** @var UserRoomService */
+	private $userRoomService;
+
 	public function __construct(
 		string $appName,
 		IRequest $request,
@@ -53,7 +57,8 @@ class JoinController extends Controller {
 		IUserSession $userSession,
 		API $api,
 		Permission $permission,
-		IJobList $jobList
+		IJobList $jobList,
+		UserRoomService $userRoomService
 	) {
 		parent::__construct($appName, $request);
 
@@ -63,6 +68,7 @@ class JoinController extends Controller {
 		$this->api = $api;
 		$this->permission = $permission;
 		$this->jobList = $jobList;
+		$this->userRoomService = $userRoomService;
 	}
 
 	public function setToken(string $token): void {
@@ -131,6 +137,10 @@ class JoinController extends Controller {
 				'room' => $room->name,
 				'name' => $displayname,
 			], 'guest');
+		}
+
+		if ($userId !== null) {
+			$this->userRoomService->markAsUsed($userId, $room->getId());
 		}
 
 		$creationDate = $this->api->createMeeting($room, $presentation);

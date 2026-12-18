@@ -146,6 +146,7 @@ pre {
     .sort_arrow {
       display: inline-block;
       color: #888;
+      font-size: 10px;
     }
   }
 
@@ -192,12 +193,15 @@ pre {
       }
     }
 
-    &.remove .button-vue:hover {
-      color: var(--color-error-text);
-    }
-
     &.name {
       width: 100%;
+
+      .bbb-favorite-mark {
+        display: inline-flex;
+        margin-inline-start: 2px;
+        vertical-align: super;
+        color: var(--color-favorite);
+      }
     }
   }
 

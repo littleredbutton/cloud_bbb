@@ -5,6 +5,7 @@ namespace OCA\BigBlueButton\AppInfo;
 use \OCA\BigBlueButton\Activity\MeetingListener;
 use \OCA\BigBlueButton\Activity\RoomListener;
 use \OCA\BigBlueButton\Activity\RoomShareListener;
+use \OCA\BigBlueButton\Dashboard\RoomWidget;
 use \OCA\BigBlueButton\Event\MeetingEndedEvent;
 use \OCA\BigBlueButton\Event\MeetingStartedEvent;
 use \OCA\BigBlueButton\Event\RecordingReadyEvent;
@@ -13,6 +14,7 @@ use \OCA\BigBlueButton\Event\RoomDeletedEvent;
 use \OCA\BigBlueButton\Event\RoomShareCreatedEvent;
 use \OCA\BigBlueButton\Event\RoomShareDeletedEvent;
 use \OCA\BigBlueButton\Listener\LoadAdditionalScriptsListener;
+use \OCA\BigBlueButton\Listener\RoomDeletedListener;
 use \OCA\BigBlueButton\Listener\UserDeletedListener;
 use \OCA\BigBlueButton\Middleware\HookMiddleware;
 use \OCA\BigBlueButton\Middleware\JoinMiddleware;
@@ -46,6 +48,7 @@ class Application extends App implements IBootstrap {
 
 		$context->registerEventListener(RoomCreatedEvent::class, RoomListener::class);
 		$context->registerEventListener(RoomDeletedEvent::class, RoomListener::class);
+		$context->registerEventListener(RoomDeletedEvent::class, RoomDeletedListener::class);
 
 		$context->registerEventListener(RoomShareCreatedEvent::class, RoomShareListener::class);
 		$context->registerEventListener(RoomShareDeletedEvent::class, RoomShareListener::class);
@@ -58,6 +61,7 @@ class Application extends App implements IBootstrap {
 		$context->registerEventListener(LoadAdditionalScriptsEvent::class, LoadAdditionalScriptsListener::class);
 
 		$context->registerSearchProvider(Provider::class);
+		$context->registerDashboardWidget(RoomWidget::class);
 
 		$context->registerMiddleware(JoinMiddleware::class);
 		$context->registerMiddleware(HookMiddleware::class);

@@ -2,33 +2,25 @@
 
 namespace OCA\BigBlueButton\Controller;
 
-use OCA\BigBlueButton\CircleHelper;
 use OCA\BigBlueButton\Db\Room;
 use OCA\BigBlueButton\Permission;
 use OCA\BigBlueButton\Service\RoomService;
+use OCA\BigBlueButton\Service\UserRoomService;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\DataResponse;
-use OCP\IGroupManager;
 use OCP\IRequest;
-use OCP\IUserManager;
 
 class RoomController extends Controller {
 	/** @var RoomService */
 	private $service;
 
-	/** @var IUserManager */
-	private $userManager;
-
-	/** @var IGroupManager */
-	private $groupManager;
+	/** @var UserRoomService */
+	private $userRoomService;
 
 	/** @var Permission */
 	private $permission;
-
-	/** @var CircleHelper */
-	private $circleHelper;
 
 	/** @var string */
 	private $userId;
@@ -39,18 +31,14 @@ class RoomController extends Controller {
 		string $appName,
 		IRequest $request,
 		RoomService $service,
-		IUserManager $userManager,
-		IGroupManager $groupManager,
+		UserRoomService $userRoomService,
 		Permission $permission,
-		CircleHelper $circleHelper,
 		string $userId
 	) {
 		parent::__construct($appName, $request);
 		$this->service = $service;
-		$this->userManager = $userManager;
-		$this->groupManager = $groupManager;
+		$this->userRoomService = $userRoomService;
 		$this->permission = $permission;
-		$this->circleHelper = $circleHelper;
 		$this->userId = $userId;
 	}
 
@@ -59,11 +47,25 @@ class RoomController extends Controller {
 	 */
 	#[NoAdminRequired]
 	public function index(): DataResponse {
-		$user = $this->userManager->get($this->userId);
-		$groupIds = $this->groupManager->getUserGroupIds($user);
-		$circleIds = $this->circleHelper->getCircleIds($this->userId);
+		return new DataResponse($this->userRoomService->findAll($this->userId));
+	}
 
-		return new DataResponse($this->service->findAll($this->userId, $groupIds, $circleIds));
+	/**
+	 * Mark or unmark a room as favorite for the current user.
+	 */
+	#[NoAdminRequired]
+	public function favorite(int $id, bool $favorite): DataResponse {
+		return $this->handleNotFound(function () use ($id, $favorite) {
+			$room = $this->service->find($id);
+
+			if (!$this->permission->isUser($room, $this->userId)) {
+				return new DataResponse([], Http::STATUS_FORBIDDEN);
+			}
+
+			$userRoom = $this->userRoomService->setFavorite($this->userId, $room->getId(), $favorite);
+
+			return ['favorite' => $userRoom->getFavorite()];
+		});
 	}
 
 	/**

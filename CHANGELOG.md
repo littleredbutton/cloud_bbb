@@ -6,8 +6,15 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Added
+
+- Favorite rooms: each user can add rooms to their favorites, which are marked with a star and always listed first
+- "BBB Rooms" dashboard widget showing the user's favorite rooms, or their top rooms if they have no favorite
+- The room list remembers the sort column and direction chosen by each user
+
 ### Changed
 
+- The edit, clone and delete buttons of the room list are grouped in an actions menu
 - **Requires BigBlueButton server 2.4 or later.** Moderators and attendees now join meetings with a role instead of a password, and meetings are created without attendee and moderator passwords.
 - Upgrade [bigbluebutton-api-php](https://github.com/littleredbutton/bigbluebutton-api-php) from 4.3 to 7.0
 
