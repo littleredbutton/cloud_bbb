@@ -47,16 +47,18 @@
 						<NcLoadingIcon v-if="!isLoaded" :size="20" />
 					</td>
 					<td>
-						<NewRoomForm v-if="canCreateRoom" :addRoom="addRoom" />
-						<p v-else class="text-muted">
-							{{ maxRooms === 0
-								? t('bbb', 'You are not permitted to create a room.')
-								: t('bbb', 'You exceeded the maximum number of rooms.') }}
-						</p>
+						<template v-if="isQuotaKnown">
+							<NewRoomForm v-if="canCreateRoom" :addRoom="addRoom" />
+							<p v-else class="text-muted">
+								{{ maxRooms === 0
+									? t('bbb', 'You are not permitted to create a room.')
+									: t('bbb', 'You exceeded the maximum number of rooms.') }}
+							</p>
+						</template>
 					</td>
 					<td />
 					<td colspan="3">
-						<p class="text-muted">
+						<p v-if="isQuotaKnown" class="text-muted">
 							{{ t('bbb', 'Room quota:') }} {{ quota }}
 						</p>
 					</td>
@@ -131,6 +133,7 @@ const sortedRooms = computed(() => {
 		...sorted.filter((room) => !room.favorite),
 	]
 })
+const isQuotaKnown = computed(() => isLoaded.value && restriction.value !== undefined)
 const maxRooms = computed(() => restriction.value?.maxRooms || 0)
 const ownRoomsLength = computed(() => rooms.value.filter((room) => room.userId === currentUserId).length)
 const quota = computed(() => maxRooms.value < 0 ? t('bbb', 'unlimited') : `${ownRoomsLength.value} / ${maxRooms.value}`)
