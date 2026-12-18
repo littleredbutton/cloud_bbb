@@ -1,0 +1,22 @@
+// Hidden whenever the location field is missing or read-only.
+.event-popover__location-row:not(:has(.property-text:not(.property-text--readonly))) .bbb-calendar-room,
+.app-full-body:not(:has(.property-location:not(.property-text--readonly))) .bbb-calendar-room {
+  display: none;
+}
+
+// Same layout as the Talk button of the full editor.
+.bbb-calendar-room--full {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--default-grid-baseline) * 4);
+}
+
+.bbb-calendar-room__icon {
+  display: flex;
+  flex-shrink: 0;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
