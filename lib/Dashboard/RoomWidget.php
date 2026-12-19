@@ -40,7 +40,7 @@ class RoomWidget implements IAPIWidgetV2, IIconWidget, IButtonWidget, IOptionWid
 	}
 
 	public function getTitle(): string {
-		return $this->l10n->t('BBB Rooms');
+		return $this->l10n->t('BigBlueButton Rooms');
 	}
 
 	public function getOrder(): int {

@@ -3,7 +3,7 @@
 		v-model:open="opened"
 		dialogClasses="bbb-send-file-dialog"
 		size="normal"
-		:name="t('bbb', 'Send to BBB')">
+		:name="t('bbb', 'Send to BigBlueButton')">
 		<NcLoadingIcon
 			v-if="loading"
 			:size="32"
