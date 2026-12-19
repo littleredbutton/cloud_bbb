@@ -8,7 +8,6 @@ OC.L10N.register(
     "Cancel" : "Cancel",
     "All" : "Sve",
     "Group" : "Grupa",
-    "Edit" : "Izmjeni",
     "Sharing" : "Dijeljenje",
     "Create" : "Ustvari",
     "Shared" : "Podijeljen",

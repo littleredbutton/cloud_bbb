@@ -6,7 +6,6 @@ OC.L10N.register(
     "Cancel" : "Cancel",
     "All" : "ទាំងអស់",
     "Group" : "Group",
-    "Edit" : "កែប្រែ",
     "Sharing" : "ការ​ចែក​រំលែក",
     "Create" : "បង្កើត",
     "Shared" : "បាន​ចែក​រំលែក",

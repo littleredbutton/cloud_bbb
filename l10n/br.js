@@ -8,7 +8,6 @@ OC.L10N.register(
     "All" : "Pep tra",
     "No matches" : "Kejadenn ebet",
     "Group" : "Stollad",
-    "Edit" : "Cheñch",
     "Sharing" : "Rannan",
     "Create" : "Krouiñ",
     "Delete?" : "Dilemel?",
