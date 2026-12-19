@@ -5,7 +5,6 @@ OC.L10N.register(
     "Delete" : "Padam",
     "Cancel" : "Cancel",
     "Group" : "Group",
-    "Edit" : "Sunting",
     "Create" : "Buat",
     "Close" : "Tutup",
     "Save" : "Simpan",

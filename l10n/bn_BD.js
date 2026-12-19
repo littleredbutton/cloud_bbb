@@ -7,7 +7,6 @@ OC.L10N.register(
     "Cancel" : "Cancel",
     "All" : "সবাই",
     "Group" : "গোষ্ঠীসমূহ",
-    "Edit" : "সম্পাদনা",
     "Sharing" : "ভাগাভাগিরত",
     "Create" : "তৈরী কর",
     "Shared" : "ভাগাভাগিকৃত",

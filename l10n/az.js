@@ -7,7 +7,6 @@ OC.L10N.register(
     "Cancel" : "Cancel",
     "All" : "Hamısı",
     "Group" : "Qrup",
-    "Edit" : "Dəyişiklik et",
     "Sharing" : "Paylaşılır",
     "Create" : "Yarat",
     "Published" : "Nəşr edilmiş",

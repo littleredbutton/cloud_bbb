@@ -6,10 +6,11 @@ OC.L10N.register(
     "Cancel" : "Cancel",
     "All" : "﻿ಎಲ್ಲಾ",
     "Group" : "﻿ಗುಂಪು",
-    "Edit" : "ಸಂಪಾದಿಸು",
     "Sharing" : "﻿ಹಂಚಿಕೆ",
     "Create" : "ಸೃಷ್ಟಿಸಿ",
+    "Favorite" : "ಅಚ್ಚುಮೆಚ್ಚಿನ",
     "Shared" : "﻿ಹಂಚಿಕೆಯ",
+    "Select" : "ಆಯ್ಕೆ ಮಾಡಿ",
     "Close" : "ಮುಚ್ಚು",
     "Save" : "﻿ಉಳಿಸಿ",
     "Password" : "ಗುಪ್ತ ಪದ"

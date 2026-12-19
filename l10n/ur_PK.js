@@ -6,7 +6,6 @@ OC.L10N.register(
     "Delete" : "حذف کریں",
     "Cancel" : "Cancel",
     "Group" : "Group",
-    "Edit" : "تدوین کریں",
     "Shared" : "اشتراک شدہ",
     "Close" : "بند ",
     "Save" : "حفظ",

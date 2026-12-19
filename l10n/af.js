@@ -8,7 +8,6 @@ OC.L10N.register(
     "Cancel" : "Cancel",
     "All" : "Alle",
     "Group" : "Groep",
-    "Edit" : "Wysig",
     "Welcome" : "Welkom",
     "Create" : "Skep",
     "Join" : "Sluit aan",

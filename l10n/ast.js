@@ -26,7 +26,6 @@ OC.L10N.register(
     "Searching" : "Buscando",
     "No matches" : "Nun hai nenguna coincidencia",
     "Group" : "Grupu",
-    "Edit" : "Editar",
     "Descriptive name of this room." : "Un nome descriptivu d'esta sala.",
     "Edit \"{room}\"" : "Editar «{room}»",
     "Room URL" : "URL de la sala",
