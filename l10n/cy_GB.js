@@ -10,6 +10,7 @@ OC.L10N.register(
     "Create" : "Creu",
     "Favorite" : "Ffefryn",
     "Shared" : "Rhannwyd",
+    "Actions" : "Gweithredoedd",
     "Loading…" : "Yn llwytho…",
     "Close" : "Cau",
     "Save" : "Cadw",

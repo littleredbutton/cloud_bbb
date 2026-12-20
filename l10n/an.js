@@ -7,6 +7,8 @@ OC.L10N.register(
     "All" : "Tot",
     "Group" : "Grupo",
     "Create" : "Crear",
+    "Favorite" : "Favorito",
+    "Actions" : "Acions",
     "Loading…" : "Cargando...",
     "Close" : "Zarrar",
     "Save" : "Save",
