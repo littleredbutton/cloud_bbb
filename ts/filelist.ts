@@ -24,7 +24,7 @@ const mimeTypes: readonly string[] = [
 
 const sendToBBBAction: IFileAction = {
 	id: 'bbb-send-file',
-	displayName: () => t('bbb', 'Send to BBB'),
+	displayName: () => t('bbb', 'Send to BigBlueButton'),
 	iconSvgInline: () => iconBBBInline,
 	enabled: ({ nodes }) => nodes.length > 0 && nodes.every((node) => !!node.mime && mimeTypes.includes(node.mime)),
 	exec: async ({ nodes }) => {
