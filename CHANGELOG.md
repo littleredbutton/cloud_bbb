@@ -9,15 +9,18 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Added
 
 - Favorite rooms: each user can add rooms to their favorites, which are marked with a star and always listed first
-- "BBB Rooms" dashboard widget showing the user's favorite rooms, or their top rooms if they have no favorite
+- "BBB Rooms" dashboard widget showing the user's favorite rooms, and their recent used rooms
 - The room list remembers the sort column and direction chosen by each user
 - In Calendar Application, user can select a room as location during event edition
 
 ### Changed
 
+- Migrate front to Vue.JS 3
 - The edit, clone and delete buttons of the room list are grouped in an actions menu
 - **Requires BigBlueButton server 2.4 or later.** Moderators and attendees now join meetings with a role instead of a password, and meetings are created without attendee and moderator passwords.
 - Upgrade [bigbluebutton-api-php](https://github.com/littleredbutton/bigbluebutton-api-php) from 4.3 to 7.0
+- The admin settings use application dedicated section
+- Reduce global script loading (Used by Files action menu)
 
 ## 2.9.4 (2026-10-01)
 
