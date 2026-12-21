@@ -24,6 +24,8 @@ This integration provides the following features:
 * **Manage recordings** View, share and delete recordings for your rooms
 * **Restrictions** Restrict room creation to certain groups
 * **Activities** Get an overview of your room activities
+* **Files** 'Send file in BigBlueButton' in Files allows the presenter to select a document to use as the presentation.
+* **Calendar** Select a room as event location 
 
 ## :rocket: Install it
 The easiest way to install this app is by using the [Nextcloud app store](https://apps.nextcloud.com/apps/bbb).
