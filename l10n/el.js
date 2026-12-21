@@ -95,6 +95,8 @@ OC.L10N.register(
     "Start" : "Έναρξη",
     "Favorite" : "Αγαπημένο",
     "Shared" : "Κοινοποιήθηκε",
+    "Actions" : "Ενέργειες",
+    "Remove from favorites" : "Αφαίρεση από τα αγαπημένα",
     "Add to favorites" : "Προσθήκη στα αγαπημένα",
     "Clone room" : "Κλωνοποίηση δωματίου",
     "Delete room" : "Διαγραφή δωματίου",

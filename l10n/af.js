@@ -13,6 +13,7 @@ OC.L10N.register(
     "Join" : "Sluit aan",
     "Start" : "Begin",
     "Shared" : "Gedeel",
+    "Actions" : "Aksies",
     "Loading…" : "Laai…",
     "Close" : "Close",
     "Back to %s" : "Terug na %s",

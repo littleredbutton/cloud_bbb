@@ -17,6 +17,8 @@ OC.L10N.register(
     "Start" : "Komenco",
     "Favorite" : "Pliŝatati",
     "Shared" : "Kunhavigita",
+    "Actions" : "Agoj",
+    "Remove from favorites" : "Malpliŝatigi",
     "Add to favorites" : "Aldoni al pliŝatataĵoj",
     "Loading…" : "Ŝargado...",
     "Select" : "Elekti",

@@ -98,6 +98,8 @@ OC.L10N.register(
     "Start" : "Start",
     "Favorite" : "Favourite",
     "Shared" : "Shared",
+    "Actions" : "Actions",
+    "Remove from favorites" : "Remove from favourites",
     "Add to favorites" : "Add to favourites",
     "Clone room" : "Clone room",
     "Delete room" : "Delete room",

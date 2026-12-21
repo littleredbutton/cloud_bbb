@@ -95,6 +95,8 @@ OC.L10N.register(
     "Start" : "Iniciar",
     "Favorite" : "Favorito",
     "Shared" : "Compartido",
+    "Actions" : "Acciones",
+    "Remove from favorites" : "Eliminar de favoritos",
     "Add to favorites" : "Añadir a favoritos",
     "Clone room" : "Clonar la sala",
     "Delete room" : "Borrar habitación",
