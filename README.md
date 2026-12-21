@@ -24,7 +24,7 @@ This integration provides the following features:
 * **Manage recordings** View, share and delete recordings for your rooms
 * **Restrictions** Restrict room creation to certain groups
 * **Activities** Get an overview of your room activities
-* **Files** 'Send file in BigBlueButton' in Files allows the presenter to select a document to use as the presentation.
+* **Files** 'Send to BigBlueButton' in Files allows the presenter to select a document to use as the presentation.
 * **Calendar** Select a room as event location 
 
 ## :rocket: Install it
