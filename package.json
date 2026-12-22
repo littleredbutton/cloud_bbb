@@ -60,7 +60,7 @@
 		"@nextcloud/router": "^3.2.0",
 		"@nextcloud/sharing": "^0.4.0",
 		"@nextcloud/vue": "^9.15.0",
-		"@octokit/rest": "^18.0.4",
+		"@octokit/rest": "^22.0.1",
 		"archiver": "^5.0.0",
 		"colors": "^1.4.0",
 		"dotenv": "^16.0.0",
