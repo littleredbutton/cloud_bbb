@@ -105,7 +105,6 @@ OC.L10N.register(
     "No rooms available!" : "Nicio cameră disponibilă!",
     "Close" : "Închide",
     "An error occurred while sending the file to the room." : "A apărut o eroare la trimiterea fișierului în cameră.",
-    "Send to BBB" : "Trimite la BBB",
     "Please select the room in which you like to use the file \"{filename}\"." : "Selectează camera în care vrei să folosești fișierul „{filename}”.",
     "Only rooms for which you are one of the administrators will be displayed." : "Vor fi afișate doar camerele în care ești unul dintre administratori.",
     "Send to" : "Trimite în",

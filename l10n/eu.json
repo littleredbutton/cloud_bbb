@@ -106,7 +106,6 @@
     "No rooms available!" : "Ez dago gelarik eskuragarri!",
     "Close" : "Itxi",
     "An error occurred while sending the file to the room." : "Errore bat gertatu da fitxategia gelara bidaltzean.",
-    "Send to BBB" : "Bidali BBB-ra",
     "Please select the room in which you like to use the file \"{filename}\"." : "Mesedez, hautatu gela non \"{filename}\" fitxategia erabili nahi duzun.",
     "Only rooms for which you are one of the administrators will be displayed." : "Administratzaileetako bat zaren gelak bakarrik bistaratuko dira.",
     "Send to" : "Bidali honi:",

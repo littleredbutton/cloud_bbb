@@ -16,6 +16,7 @@ OC.L10N.register(
     "Published" : "Publicado",
     "Favorite" : "Favorito",
     "Shared" : "Compartido",
+    "Actions" : "Acciones",
     "Remove from favorites" : "Quitar de favoritos",
     "Add to favorites" : "Añadir a favoritos",
     "Loading…" : "Cargando…",

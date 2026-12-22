@@ -15,6 +15,7 @@ OC.L10N.register(
     "Sharing" : "Compartiendo",
     "Create" : "Crear",
     "Shared" : "Compartido",
+    "Actions" : "Acciones",
     "Add to favorites" : "Agregar a favoritos",
     "Delete room" : "Eliminar cuarto",
     "Loading…" : "Cargando",

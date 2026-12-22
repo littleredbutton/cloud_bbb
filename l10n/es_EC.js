@@ -95,7 +95,6 @@ OC.L10N.register(
     "Loading…" : "Cargando",
     "No rooms available!" : "¡No hay salas disponibles!",
     "Close" : "Cerrar",
-    "Send to BBB" : "Enviar a BBB",
     "Please select the room in which you like to use the file \"{filename}\"." : "Selecciona la sala en la que deseas usar el archivo \"{filename}\".",
     "Send to" : "Enviar a",
     "Start with" : "Iniciar con",

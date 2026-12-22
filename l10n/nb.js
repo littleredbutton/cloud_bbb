@@ -98,7 +98,6 @@ OC.L10N.register(
     "Select" : "Velg",
     "No rooms available!" : "Ingen rom tilgjengelig!",
     "Close" : "Lukk",
-    "Send to BBB" : "Send til BBB",
     "Please select the room in which you like to use the file \"{filename}\"." : "Velg rommet der du vil bruke filen \"{filnavn}\".",
     "Send to" : "Send til",
     "Start with" : "Starte med",

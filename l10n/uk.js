@@ -103,7 +103,6 @@ OC.L10N.register(
     "Select" : "Вибрати",
     "No rooms available!" : "Немає вільних номерів!",
     "Close" : "Закрити",
-    "Send to BBB" : "Надіслати на BBB",
     "Please select the room in which you like to use the file \"{filename}\"." : "Будь ласка, виберіть кімнату, в якій ви хочете використовувати файл \"{filename}\".",
     "Send to" : "Надсилайте на адресу",
     "Start with" : "Почніть з",

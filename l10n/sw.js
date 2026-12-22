@@ -105,7 +105,6 @@ OC.L10N.register(
     "No rooms available!" : "Hakuna chumba kilichopo!",
     "Close" : "Funga",
     "An error occurred while sending the file to the room." : "Hitilafu ilitokea wakati wa kutuma faili kwenye chumba.",
-    "Send to BBB" : "Tuma kwa BBB",
     "Please select the room in which you like to use the file \"{filename}\"." : "Tafadhali chagua chumba ambacho ungependa kutumia faili \"{filename}\".",
     "Only rooms for which you are one of the administrators will be displayed." : "Vyumba ambavyo wewe ni mmoja wa wasimamizi pekee ndivyo vitaonyeshwa.",
     "Send to" : "Tuma kwa",

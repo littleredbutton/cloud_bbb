@@ -104,7 +104,6 @@ OC.L10N.register(
     "No rooms available!" : "Nejsou k dispozici žádné místnosti!",
     "Close" : "Zavřít",
     "An error occurred while sending the file to the room." : "Došlo k chybě při odesílání souboru do místnosti.",
-    "Send to BBB" : "Odeslat do BBB",
     "Please select the room in which you like to use the file \"{filename}\"." : "Vyberte místnost ve které chcete použít soubor „{filename}“.",
     "Only rooms for which you are one of the administrators will be displayed." : "Zobrazeny budou pouze místnosti, pro které jste jedním ze správců.",
     "Send to" : "Odeslat k",

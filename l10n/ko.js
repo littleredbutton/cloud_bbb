@@ -95,7 +95,6 @@ OC.L10N.register(
     "Select" : "선택",
     "No rooms available!" : "이용 가능한 방이 없습니다!",
     "Close" : "닫기",
-    "Send to BBB" : "BBB로 보내기",
     "Please select the room in which you like to use the file \"{filename}\"." : "\"{filename}\" 파일을 사용하려는 방을 선택하세요.",
     "Send to" : "에게 전송",
     "Start with" : "다음으로 시작",

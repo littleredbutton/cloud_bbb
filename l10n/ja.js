@@ -97,7 +97,6 @@ OC.L10N.register(
     "Select" : "選択",
     "No rooms available!" : "利用可能なルームがありません！",
     "Close" : "閉じる",
-    "Send to BBB" : "BBBに送信",
     "Please select the room in which you like to use the file \"{filename}\"." : "ファイル\"{filename}\"を使用する予定のルームを選択してください。",
     "Send to" : "送信",
     "Start with" : "会議開始資料",

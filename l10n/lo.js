@@ -100,7 +100,6 @@ OC.L10N.register(
     "Select" : "ເລືອກ",
     "No rooms available!" : "ບໍ່ມີຫ້ອງຫວ່າງ!",
     "Close" : "ປິດ",
-    "Send to BBB" : "ສົ່ງໄປທີ່ BBB",
     "Please select the room in which you like to use the file \"{filename}\"." : "ກະລຸນາເລືອກຫ້ອງທີ່ທ່ານຕ້ອງການໃຊ້ໄຟລ໌ \"{filename}\".",
     "Send to" : "ສົ່ງໄປທີ່",
     "Start with" : "ເລີ່ມຕົ້ນດ້ວຍ",

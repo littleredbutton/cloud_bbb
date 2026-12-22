@@ -104,7 +104,6 @@ OC.L10N.register(
     "Select" : "Wybierz",
     "No rooms available!" : "Brak dostępnych pokoi!",
     "Close" : "Zamknij",
-    "Send to BBB" : "Wyślij do BBB",
     "Please select the room in which you like to use the file \"{filename}\"." : "Wybierz pokój, w którym chcesz użyć pliku \"{filename}\".",
     "Send to" : "Wyślij do",
     "Start with" : "Zacznij od",

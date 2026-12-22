@@ -103,7 +103,6 @@
     "No rooms available!" : "Kullanılabilecek bir oda yok!",
     "Close" : "Kapat",
     "An error occurred while sending the file to the room." : "Dosya çalışma odasına gönderilirken bir sorun çıktı.",
-    "Send to BBB" : "BBB üzerine gönder",
     "Please select the room in which you like to use the file \"{filename}\"." : "\"{filename}\" dosyasını kullanmak istediğiniz odayı seçin.",
     "Only rooms for which you are one of the administrators will be displayed." : "Yalnızca yöneticilerinden biri olduğunuz odalar görüntülenir.",
     "Send to" : "Şuraya gönder",

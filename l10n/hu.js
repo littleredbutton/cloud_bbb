@@ -105,7 +105,6 @@ OC.L10N.register(
     "No rooms available!" : "Nincs elérhető szoba!",
     "Close" : "Bezárás",
     "An error occurred while sending the file to the room." : "Hiba történt a fájl szobába küldése során.",
-    "Send to BBB" : "Küldés a BBB-re",
     "Please select the room in which you like to use the file \"{filename}\"." : "Válassza ki azt a szobát, amelyben a(z) „[filename}” fájlt használná.",
     "Only rooms for which you are one of the administrators will be displayed." : "Csak azok a szobák jelennek meg, amelyben Ön a rendszergazdák egyike.",
     "Send to" : "Küldés",

@@ -103,7 +103,6 @@
     "No rooms available!" : "Δεν υπάρχουν διαθέσιμα δωμάτια!",
     "Close" : "Κλείσιμο",
     "An error occurred while sending the file to the room." : "Παρουσιάστηκε σφάλμα κατά την αποστολή του αρχείου στο δωμάτιο.",
-    "Send to BBB" : "Αποστολή στο BBB",
     "Please select the room in which you like to use the file \"{filename}\"." : "Παρακαλώ επιλέξτε το δωμάτιο στο οποίο θέλετε να χρησιμοποιήσετε το αρχείο \"{filename}\".",
     "Only rooms for which you are one of the administrators will be displayed." : "Θα εμφανίζονται μόνο τα δωμάτια για τα οποία είστε ένας από τους διαχειριστές.",
     "Send to" : "Αποστολή σε",

@@ -105,7 +105,6 @@ OC.L10N.register(
     "No rooms available!" : "Nessuna stanza disponibile",
     "Close" : "Chiudi",
     "An error occurred while sending the file to the room." : "Si è verificato un errore durante l'invio del file alla stanza.",
-    "Send to BBB" : "Invia a BBB",
     "Please select the room in which you like to use the file \"{filename}\"." : "Seleziona la stanza in cui vorresti usare il  file \"{filename}\".",
     "Only rooms for which you are one of the administrators will be displayed." : "Verranno visualizzate solo le stanze di cui sei uno degli amministratori.",
     "Send to" : "Invia a",

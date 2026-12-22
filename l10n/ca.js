@@ -105,7 +105,6 @@ OC.L10N.register(
     "No rooms available!" : "No hi ha sales disponibles!",
     "Close" : "Tanca",
     "An error occurred while sending the file to the room." : "S'ha produït un error en enviar el fitxer a la sala.",
-    "Send to BBB" : "Envia a BBB",
     "Please select the room in which you like to use the file \"{filename}\"." : "Seleccioneu la sala en què voleu utilitzar el fitxer \"{filename}\".",
     "Only rooms for which you are one of the administrators will be displayed." : "Només es mostraran les sales de les quals sigueu un dels administradors.",
     "Send to" : "Envia a",
