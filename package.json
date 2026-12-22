@@ -61,7 +61,7 @@
 		"@nextcloud/sharing": "^0.4.0",
 		"@nextcloud/vue": "^9.15.0",
 		"@octokit/rest": "^18.0.4",
-		"archiver": "^5.0.0",
+		"archiver": "^8.0.0",
 		"colors": "^1.4.0",
 		"dotenv": "^16.0.0",
 		"execa": "^6.1.0",
