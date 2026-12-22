@@ -6,21 +6,29 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## 3.0.0 (2026-12-22)
+
 ### Added
 
-- Favorite rooms: each user can add rooms to their favorites, which are marked with a star and always listed first
-- "BBB Rooms" dashboard widget showing the user's favorite rooms, and their recent used rooms
-- The room list remembers the sort column and direction chosen by each user
-- In Calendar Application, user can select a room as location during event edition
+- Favorite rooms: add rooms to your favorites, marked with a star and listed first. Includes a "BBB Rooms" dashboard widget with favorite and recently used rooms by @smarinier in [#480](https://github.com/littleredbutton/cloud_bbb/pull/480)
+- The room list remembers the sort column and direction chosen by each user by @smarinier in [#480](https://github.com/littleredbutton/cloud_bbb/pull/480)
+- Select a BBB room as event location in the Calendar app by @smarinier in [#481](https://github.com/littleredbutton/cloud_bbb/pull/481)
 
 ### Changed
 
-- Migrate front to Vue.JS 3
-- The edit, clone and delete buttons of the room list are grouped in an actions menu
-- **Requires BigBlueButton server 2.4 or later.** Moderators and attendees now join meetings with a role instead of a password, and meetings are created without attendee and moderator passwords.
-- Upgrade [bigbluebutton-api-php](https://github.com/littleredbutton/bigbluebutton-api-php) from 4.3 to 7.0
-- The admin settings use application dedicated section
-- Reduce global script loading (Used by Files action menu)
+- **Requires BigBlueButton server 2.4 or later.** Upgrade bigbluebutton-api-php from 4.3 to 7.0: moderators and attendees now join with a role instead of a password by @smarinier in [#453](https://github.com/littleredbutton/cloud_bbb/pull/453)
+- Migrate the front end to Vue 3 and Vite, remove React and jQuery by @smarinier in [#445](https://github.com/littleredbutton/cloud_bbb/pull/445) and [#447](https://github.com/littleredbutton/cloud_bbb/pull/447)
+- BigBlueButton uses its own admin settings page by @smarinier in [#448](https://github.com/littleredbutton/cloud_bbb/pull/448)
+- Group the edit, clone and delete buttons of the room list in an actions menu by @smarinier in [#480](https://github.com/littleredbutton/cloud_bbb/pull/480)
+- Use the full BigBlueButton name in the interface by @smarinier in [#484](https://github.com/littleredbutton/cloud_bbb/pull/484)
+- Improve grammar of recording-related texts by @smarinier in [#452](https://github.com/littleredbutton/cloud_bbb/pull/452)
+
+### Fixed
+
+- Reduce global script loading by @smarinier in [#451](https://github.com/littleredbutton/cloud_bbb/pull/451)
+- Use the QR code logo as a PNG image by @smarinier in [#449](https://github.com/littleredbutton/cloud_bbb/pull/449)
+- Remove unnecessary sanitizeHTML by @smarinier in [#450](https://github.com/littleredbutton/cloud_bbb/pull/450)
+- Spell product and proper names correctly in translations by @rakekniven in [#446](https://github.com/littleredbutton/cloud_bbb/pull/446)
 
 ## 2.9.4 (2026-10-01)
 
