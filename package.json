@@ -1,6 +1,6 @@
 {
 	"name": "@littleredbutton/cloud_bbb",
-	"version": "2.9.4",
+	"version": "3.0.0-rc1",
 	"private": true,
 	"description": "Nextcloud Integration for BigBlueButton",
 	"homepage": "https://github.com/littleredbutton/cloud_bbb",
