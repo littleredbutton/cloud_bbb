@@ -1,0 +1,28 @@
+OC.L10N.register(
+    "bbb",
+    {
+    "Name" : "नाम",
+    "Access" : "एक्सेस",
+    "Group name" : "समूह का नाम",
+    "Delete" : "Delete",
+    "Cancel" : "Cancel",
+    "All" : "सभी",
+    "Group" : "समूह",
+    "Sharing" : "साझाकरण",
+    "Create" : "बनाएँ",
+    "Published" : "प्रकाशित",
+    "Favorite" : "पसंदीदा",
+    "Actions" : "क्रियाएँ",
+    "Remove from favorites" : "पसंदीदा से हटाएँ",
+    "Add to favorites" : "पसंदीदा में जोड़ें",
+    "Close" : "Close",
+    "Loading" : "लोड हो रहा है",
+    "Back to %s" : "%s पर वापस जाएँ",
+    "Save" : "Save",
+    "Display name" : "प्रदर्शित नाम",
+    "Password" : "पासवर्ड",
+    "Please copy the link manually:" : "कृपया लिंक मैन्युअल रूप से कॉपी करें:",
+    "Choose {target}" : "{target} चुनें",
+    "Settings saved" : "सेटिंग्स सहेजी गईं"
+},
+"nplurals=2; plural=(n != 1);");

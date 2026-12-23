@@ -1,12 +1,27 @@
 { "translations": {
     "Name" : "Nama",
+    "Access" : "Akses",
+    "Group name" : "Nama kumpulan",
     "Delete" : "Padam",
     "Cancel" : "Cancel",
+    "All" : "Semua",
     "Group" : "Group",
+    "Sharing" : "Perkongsian",
     "Create" : "Buat",
+    "Published" : "Diterbitkan",
+    "Favorite" : "Kegemaran",
+    "Actions" : "Tindakan",
+    "Remove from favorites" : "Alih keluar daripada kegemaran",
+    "Add to favorites" : "Tambah ke kegemaran",
     "Close" : "Tutup",
+    "Loading" : "Memuatkan",
+    "Back to %s" : "Kembali ke %s",
     "Save" : "Simpan",
+    "Display name" : "Nama paparan",
     "Password" : "Kata laluan",
-    "Hello %s" : "Hai %s"
+    "Hello %s" : "Hai %s",
+    "Please copy the link manually:" : "Sila salin pautan secara manual:",
+    "Choose {target}" : "Pilih {target}",
+    "Settings saved" : "Tetapan disimpan"
 },"pluralForm" :"nplurals=1; plural=0;"
 }
