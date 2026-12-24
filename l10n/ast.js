@@ -65,6 +65,7 @@ OC.L10N.register(
     "Community" : "Comunidá",
     "URL Shortener" : "Acurtiador d'URLs",
     "URL shortener" : "Acurtiador d'URLs",
+    "Restrictions" : "Restricciones",
     "Let's go!" : "¡Vamos!",
     "Please enter your name!" : "Introduz el to nome",
     "The name must be at least 3 characters long." : "El nome ha ser polo menos de 3 caráuteres",

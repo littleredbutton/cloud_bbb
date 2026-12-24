@@ -90,6 +90,7 @@ OC.L10N.register(
     "Favorite" : "Favorito",
     "Shared" : "Compartido",
     "Actions" : "Acciones",
+    "Remove from favorites" : "Quitar de favoritos",
     "Add to favorites" : "Agregar a favoritos",
     "Delete room" : "Eliminar cuarto",
     "Loading…" : "Cargando",

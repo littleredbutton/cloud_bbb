@@ -26,6 +26,7 @@ OC.L10N.register(
     "Loading" : "Po ngarkohet",
     "Save" : "Ruaj",
     "Community" : "Komuniteti",
+    "Restrictions" : "Kufizime",
     "Display name" : "Shfaq emrin",
     "Password" : "Fjalëkalim",
     "Hello %s" : "Përshëndetje %s",

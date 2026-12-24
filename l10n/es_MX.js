@@ -32,6 +32,7 @@ OC.L10N.register(
     "Back to %s" : "Volver a %s",
     "Save" : "Guardar",
     "Community" : "Comunidad",
+    "Restrictions" : "Restricciones",
     "Display name" : "Nombre a desplegar",
     "Password" : "Contraseña",
     "Hello %s" : "Hola %s",

@@ -37,6 +37,7 @@ OC.L10N.register(
     "Back to %s" : "Врати се на %s",
     "Save" : "Зачувај",
     "Community" : "Заедница",
+    "Restrictions" : "Ограничувања",
     "Display name" : "Име и презиме",
     "Password" : "Лозинка",
     "Hello %s" : "Здраво %s",

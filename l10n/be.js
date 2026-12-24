@@ -33,6 +33,7 @@ OC.L10N.register(
     "API URL" : "URL-адрас API",
     "Save" : "Захаваць",
     "Community" : "Супольнасць",
+    "Restrictions" : "Абмежаванні",
     "Please enter your name!" : "Увядзіце сваё імя!",
     "Display name" : "Імя для паказу",
     "Password" : "Пароль",

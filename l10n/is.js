@@ -34,6 +34,7 @@ OC.L10N.register(
     "Back to %s" : "Til baka í %s",
     "Save" : "Vista",
     "Community" : "Samfélag",
+    "Restrictions" : "Takmarkanir",
     "Display name" : "Birtingarnafn",
     "Password" : "Lykilorð",
     "Hello %s" : "Halló %s",
