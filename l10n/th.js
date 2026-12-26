@@ -34,6 +34,7 @@ OC.L10N.register(
     "Back to %s" : "กลับสู่ %s",
     "Save" : "บันทึก",
     "Community" : "ชุมชน",
+    "Restrictions" : "ข้อจำกัด",
     "Display name" : "ชื่อที่แสดง",
     "Password" : "รหัสผ่าน",
     "Hello %s" : "สวัสดี %s",

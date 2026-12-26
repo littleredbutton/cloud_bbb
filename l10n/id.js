@@ -53,6 +53,7 @@ OC.L10N.register(
     "API secret" : "Rahasia API",
     "Save" : "Simpan",
     "Community" : "Komunitas",
+    "Restrictions" : "Batasan",
     "Let's go!" : "Ayo!",
     "Please enter your name!" : "Silakan isi nama Anda!",
     "The name must be at least 3 characters long." : "Nama setidaknya wajib memiliki panjang 3 karakter.",

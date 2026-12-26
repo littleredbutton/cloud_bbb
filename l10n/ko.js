@@ -90,6 +90,7 @@ OC.L10N.register(
     "Shared" : "공유됨",
     "Actions" : "동작",
     "Remove from favorites" : "즐겨찾기에서 삭제",
+    "Add to favorites" : "즐겨찾기에 추가",
     "Delete room" : "방 삭제",
     "Loading…" : "불러오는 중…",
     "Select" : "선택",

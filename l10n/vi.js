@@ -40,6 +40,8 @@ OC.L10N.register(
     "Favorite" : "Ưa thích",
     "Shared" : "Đã chia sẻ",
     "Actions" : "Hành động",
+    "Remove from favorites" : "Xóa khỏi mục ưa thích",
+    "Add to favorites" : "Thêm vào mục ưa thích",
     "Loading…" : "Đang tải…",
     "Select" : "Chọn",
     "Close" : "Đóng",
