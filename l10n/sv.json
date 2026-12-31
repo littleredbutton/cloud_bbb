@@ -62,7 +62,7 @@
     "If enabled, a moderator URL is generated which allows access with moderator permission." : "När detta är aktiverat skapas en moderator-URL som ger åtkomst med moderatorbehörighet.",
     "Only selected users and groups are allowed to access the room." : "Endast valda användare och grupper får åtkomst till rummet.",
     "If disabled, a microphone is needed to join the conference." : "När detta är inaktiverat krävs en mikrofon för att gå med i konferensen.",
-    "If enabled, the user has not to perform an echo call and webcam preview on the first join (available since BBB server 2.3)." : "När detta är aktiverat behöver användaren inte utföra ekotestet och förhandsgranska webbkameran första gången personen går med (tillgängligt sedan BBB-server 2.3).",
+    "If enabled, the user has not to perform an echo call and webcam preview on the first join (available since BBB server 2.3)." : "När detta är aktiverat behöver användaren inte göra något ekotest eller förhandsgranska webbkameran första gången hen ansluter (tillgängligt sedan BBB-server 2.3).",
     "If enabled, the user list, chat area and presentation are hidden by default." : "När detta är aktiverat är användarlistan, chattområdet och presentationen dolda som standard.",
     "If enabled, all users will join the meeting muted." : "När detta är aktiverat ansluter alla användare till mötet med mikrofonen avstängd.",
     "Edit \"{room}\"" : "Redigera ”{room}”",

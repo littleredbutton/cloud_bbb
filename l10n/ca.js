@@ -69,7 +69,7 @@ OC.L10N.register(
     "If enabled, all users will join the meeting muted." : "Si està activat, tots els usuaris s'uniran a la reunió silenciats.",
     "Edit \"{room}\"" : "Edició \"{room}\"",
     "Room URL" : "URL de la sala",
-    "Copy to clipboard" : "Copia-ho al porta-papers",
+    "Copy to clipboard" : "Copia-ho al porta-retalls",
     "Welcome" : "Benvingut",
     "Participant limit" : "Límit de participants",
     "Sharing" : "Ús compartit",
